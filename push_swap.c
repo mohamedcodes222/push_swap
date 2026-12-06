@@ -6,53 +6,53 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/03 16:27:08 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/06 12:50:48 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	check_flags(char *s)
-{
-	if (!s)
-		return (0);
-	if (!ft_strncmp(s, "--simple", 8))
-		return (0);
-	else if (!ft_strncmp(s, "--medium", 8))
-		return (1);
-	else if (!ft_strncmp(s, "--complex",9))
-		return (2);
-	else if (!ft_strncmp(s, "--adaptive",10))
-		return (3);
-	else
-		return (4);
-}
-
-int	check_arg(char **argv, int argc)
+int	check_flags(char *arg, t_flags *flag)
 {
 	int	i;
+
+	i = 0;
+		if (!ft_strncmp(arg, "--simple", 8))
+			return (flag->algo = simple, 1);
+		else if (!ft_strncmp(arg, "--medium", 8))
+			return (flag->algo = medium, 1);
+		else if (!ft_strncmp(arg, "--complex",9))
+			return (flag->algo = complex, 1);
+		else if (!ft_strncmp(arg, "--adaptive",10))
+			return (flag->algo = adaptive, 1);
+	return (0);
+}
+
+int	check_arg(char **argv, int argc, t_flags *flag)
+{
 	int	j;
 	int	sign;
 
-	i = 0;
-	while (i < argc)
+	while (argc)
 	{
+		argc --;
 		j = 0;
-		while (argv[i][j])
+		while (argv[argc][j])
 		{
-			if (ft_isdigit(argv[i][j]))
+			if (check_flags(argv[argc], flag))
+				break ;
+			else if (!ft_strncmp(argv[argc], "--bench", 7))
+				flag->bench = 1;
+			else if (ft_isdigit(argv[argc][j]))
 				sign = 0;
-			else if (argv[i][j] == ' ' && sign == 0)
+			else if (argv[argc][j] == ' ' && sign == 0)
 				sign = 0;
-			else if (argv[i][j] == '-' && sign == 0)
+			else if (argv[argc][j] == '-' && sign == 0)
 				sign = 1;
-			else if (argv[i][j] == '-' && sign == 1)
-				return (1);
 			else
 				return (1);
 			j++;
 		}
-		i ++;
 	}
 	return (0);
 }
@@ -93,8 +93,7 @@ t_stack	*fill_stack(char **arg, int argc)
 
         a = NULL;
         i = 0;
-	if (check_arg(arg, argc))
-		return (NULL);
+
         while (argc > i)
         {
 		arr = ft_split(arg[i], ' ');
@@ -118,25 +117,28 @@ t_stack	*fill_stack(char **arg, int argc)
 int	main(int argc, char **argv)
 {
 	int i;
-	enum flags {simple, medium, complex, adaptive, none};
-	enum flags flag;
+	t_flags flag;
 	t_stack *a;
 	t_stack	*b;
+	int	bench;
 
 	i = 1;
 	b = NULL;
 	a = NULL;
-	flag = check_flags(argv[i]);
-	if (flag != none)
+	flag.algo = none;
+	if (check_arg(argv + 1, argc - 1, &flag))
+		return (printf("error\n"), 1);
+	if (flag.algo != none)
 		i ++;
 	a = fill_stack(argv + i, argc - i);
 	//printf("%f", compute_disorder(a));
 	 if (a == NULL)
 	 	return (printf("error"), 1);
-	 if (flag == simple)
+	 if (flag.algo == simple)
 	 	simple_insertion(&a, &b);
-	else if (flag == medium)
+	else if (flag.algo == medium)
 		ft_medium(&a, &b);
+	 ft_printstack(a);
 //	else if (flag == complex)
 		//do coplex
 //	else if (flag == adaptive || flag == none)

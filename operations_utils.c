@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:12:01 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/03 17:11:07 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/04 08:15:47 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -26,12 +26,12 @@ void    swap(t_stack **stacka)
 void push(t_stack **dest, t_stack **src)
 {
     t_stack    *temp;
-    if (!stackb || !*stackb)
+    if (!src || !*src)
         return ;
-    temp = *stackb;
-    *stackb = (*stackb)->next;
-    temp->next = *stacka;
-    *stacka = temp;
+    temp = *src;
+    *src = (*src)->next;
+    temp->next = *dest;
+    *dest = temp;
 }
 
 void    rotate(t_stack **stacka)

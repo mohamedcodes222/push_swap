@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:55:10 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/30 18:57:15 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/04 08:26:24 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -14,7 +14,7 @@
 
 void	pa(t_stack **a, t_stack **b)
 {
-	push(b, a);
+	push(a, b);
 	printf("pa\n");
 }
 
@@ -44,7 +44,7 @@ void	rrr(t_stack **a, t_stack **b)
 }
 void	pb(t_stack **b, t_stack **a)
 {
-	push(a, b);
+	push(b, a);
 	printf("pb\n");
 }
 

@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/03 17:09:01 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:37:03 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,13 @@ typedef struct	s_stack
 	struct	s_stack	*next;
 	int	content;
 }	t_stack;
+
+typedef	enum	flags {none, simple, medium, complex, adaptive}	e_flags;
+typedef	struct	s_flags
+{
+	int	bench;
+	e_flags	algo;
+}	t_flags;
 
 double	compute_disorder(t_stack *a);
 void    pb(t_stack **stacka, t_stack **stackb);

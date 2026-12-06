@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:00:49 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/03 17:09:58 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:33:20 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -20,35 +20,33 @@ void	ft_medium(t_stack **a, t_stack **b)
 	int	i;
 	size_t chunk;
 
-	i = 0;
 	sizea = ft_stacksize(*a);
+	i = sizea;
 	min = 0;
 	chunk = ft_stack_sqrt(sizea, sizea);
 	max = chunk - 1;
 	indexing(*a);
-	while (max < sizea)
+	while (min < sizea)
 	{
-		while (i < sizea)
+		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
 				pb(b, a);
 			else
 				ra(a);
-			i ++;
+			i --;
 		}
-		sizea = ft_stacksize(*a);
+		i = ft_stacksize(*a);
 		min = max + 1;
 		max = max + chunk;
 	}
-	ft_printstack(*b);
 	i = 0;
 	while (i < sizea)
 	{
 		pa(a, b);
 		i ++;
 	}
-	ft_printstack(*a);
-//	simple_insertion(a, b);
+	simple_insertion(a, b);
 }
 /*
 #include <stdio.h>
