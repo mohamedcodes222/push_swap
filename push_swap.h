@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/05 18:37:03 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:06:54 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,39 @@ typedef struct	s_stack
 typedef	enum	flags {none, simple, medium, complex, adaptive}	e_flags;
 typedef	struct	s_flags
 {
-	int	bench;
+	int	bench_enabled;
 	e_flags	algo;
 }	t_flags;
 
+typedef	struct	s_ops
+{
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int     ra;
+	int     rb;
+	int     rr;
+	int     rra;
+	int     rrb;
+	int     rrr;
+}	t_ops;
+
+typedef struct	s_bench
+{
+	char	*disorder;
+	char	*strategy;
+	int	total_ops;
+	t_ops	ops;
+
+}	t_bench;
+
+t_stack	*fill_stack(char **arg, int argc);
+void	complex_radix(t_stack **a, t_stack **b);
 double	compute_disorder(t_stack *a);
 void    pb(t_stack **stacka, t_stack **stackb);
-void    simple_insertion(t_stack **a, t_stack **b);
+void    simple_insertion(t_stack **a, t_stack **b, t_bench *bench);
 t_stack *ft_stacknew(int content);
 void    ft_stackadd(t_stack **lst, t_stack *new);
 size_t  ft_stacksize(t_stack *a);
@@ -50,7 +76,10 @@ void    sb(t_stack **b);
 void    rb(t_stack **b);
 void    rrb(t_stack **b);
 void    ft_printstack(t_stack *s);
-void	ft_medium(t_stack **a, t_stack **b);
+void	ft_medium(t_stack **a, t_stack **b, t_bench *bench);
 void    indexing(t_stack *a);
+void    ss(t_stack **a, t_stack **b);
+void    rr(t_stack **a, t_stack **b);
+void	indexing(t_stack *a);
 
 #endif

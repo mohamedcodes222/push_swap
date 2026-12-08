@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/06 12:50:48 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:33:51 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	check_arg(char **argv, int argc, t_flags *flag)
 			if (check_flags(argv[argc], flag))
 				break ;
 			else if (!ft_strncmp(argv[argc], "--bench", 7))
-				flag->bench = 1;
+				flag->bench_enabled = 1;
 			else if (ft_isdigit(argv[argc][j]))
 				sign = 0;
 			else if (argv[argc][j] == ' ' && sign == 0)
@@ -120,30 +120,31 @@ int	main(int argc, char **argv)
 	t_flags flag;
 	t_stack *a;
 	t_stack	*b;
-	int	bench;
+	t_bench bench;
 
 	i = 1;
 	b = NULL;
 	a = NULL;
-	flag.algo = none;
+	flag = (t_flags){0};
 	if (check_arg(argv + 1, argc - 1, &flag))
 		return (printf("error\n"), 1);
 	if (flag.algo != none)
 		i ++;
 	a = fill_stack(argv + i, argc - i);
-	//printf("%f", compute_disorder(a));
-	 if (a == NULL)
-	 	return (printf("error"), 1);
-	 if (flag.algo == simple)
-	 	simple_insertion(&a, &b);
+	//banch("%f", compute_disorder(a));
+	if (a == NULL)
+		return (printf("error"), 1);
+	if (flag.algo == simple)
+	 	simple_insertion(&a, &b, &bench);
 	else if (flag.algo == medium)
-		ft_medium(&a, &b);
-	 ft_printstack(a);
-//	else if (flag == complex)
-		//do coplex
+		ft_medium(&a, &b, &bench);
+	else if (flag.algo == complex)
+		complex_radix(&a, &b);
+
+	ft_printstack(a);
 //	else if (flag == adaptive || flag == none)
 		// do adaptive
-		
+		//printf("%s", bench.strategy);
 	
 	return (0);
 }

@@ -6,12 +6,12 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:00:49 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/04 09:33:20 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:54:36 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 
-void	ft_medium(t_stack **a, t_stack **b)
+void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	min;
 	int	max;
@@ -41,12 +41,12 @@ void	ft_medium(t_stack **a, t_stack **b)
 		max = max + chunk;
 	}
 	i = 0;
+	simple_insertion(b, a, bench);
 	while (i < sizea)
 	{
 		pa(a, b);
 		i ++;
 	}
-	simple_insertion(a, b);
 }
 /*
 #include <stdio.h>

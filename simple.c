@@ -6,10 +6,12 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:19:34 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/06 13:34:54 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:52:48 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
+#include <stdio.h>
+
 int	shortest_rotation_r(t_stack *a, t_stack *b, int sizeb)
 {
 	int	i;
@@ -21,12 +23,12 @@ int	shortest_rotation_r(t_stack *a, t_stack *b, int sizeb)
 		sizeb --;
 		b = b->next;
 	}
-	if (sizeb != 0)
+	if (sizeb == 0)
 		return (0);
 	return (1);
 }
 
-void	simple_insertion(t_stack **a, t_stack **b)
+void	simple_insertion(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	sizea;
 	int	i;
@@ -37,10 +39,13 @@ void	simple_insertion(t_stack **a, t_stack **b)
 	j = 0;
 	i = 0;
 	sizea = ft_stacksize(*a);
+	indexing(*a);
+	bench->strategy = "Simple / O(n n)" ;//malloc(17 + 1);
+	if (bench->strategy == NULL)
+		return;
 	while (i < sizea)
 	{
 		sizeb = ft_stacksize(*b);
-
 		if (*b == NULL)
 		{
 			pb(b,a);
@@ -48,13 +53,22 @@ void	simple_insertion(t_stack **a, t_stack **b)
 			continue ;
 		}
 		rb1 = shortest_rotation_r(*a, *b, sizeb);
-		while (a && j < sizeb && (*a)->content < (*b)->content)
+		if ((*a)->content < (*b)->content)
 		{
-			if (rb1)
-				rb(b);
-			else
-				rrb(b);
+		while (a && j < sizeb && (*a)->index < (*b)->index)
+		{
+			if (rb1 == 0)
+				break ;
+			rb(b);
 			j++;
+		}
+		while (a && j < sizeb && (*a)->index - 1 > (*b)->index)
+		{
+			if (rb1 == 1)
+				break ;
+			rrb(b);
+			j++;
+		}
 		}
 		pb(b,a);
 		while (j > 0)
