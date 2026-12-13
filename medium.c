@@ -6,11 +6,39 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:00:49 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 09:29:12 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:32:30 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
+void	first_sort(t_stack **a, t_stack **b)
+{
+	int	min;
+	int	max;
+	int	sizea;
+	int	i;
+	size_t chunk;
 
+	sizea = ft_stacksize(*a);
+	i = sizea;
+	chunk = ft_stack_sqrt(sizea, sizea);
+	min = sizea - chunk;
+	max = sizea - 1;
+	indexing(*a);
+	while (max > 0)
+	{
+		while (i)
+		{
+			if ((*a)->index >= min && (*a)->index <= max)
+				pb(b, a);
+			else
+				ra(a);
+			i --;
+		}
+		i = ft_stacksize(*a);
+		min = min - chunk;
+		max = max - chunk;
+	}
+}
 void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	min;
@@ -46,7 +74,7 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		i ++;
 	}
 	simple_selection(a, b);
-//	ft_printstack(*a);
+	bench->strategy = "Medium / O(n√n)";
 }
 /*
 #include <stdio.h>

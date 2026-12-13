@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/12 15:19:48 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 12:32:54 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,32 +29,17 @@ typedef	struct	s_flags
 	e_flags	algo;
 }	t_flags;
 
-typedef	struct	s_ops
-{
-	int	sa;
-	int	sb;
-	int	ss;
-	int	pa;
-	int	pb;
-	int     ra;
-	int     rb;
-	int     rr;
-	int     rra;
-	int     rrb;
-	int     rrr;
-}	t_ops;
-
 typedef struct	s_bench
 {
-	char	*disorder;
+	double	disorder;
 	char	*strategy;
 	int	total_ops;
-	t_ops	ops;
+	int	ops[11];
 
 }	t_bench;
 
 t_stack	*fill_stack(char **arg, int argc);
-void	complex_radix(t_stack **a, t_stack **b);
+void	complex_radix(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
 void    pb(t_stack **stacka, t_stack **stackb);
 void    simple_insertion(t_stack **a, t_stack **b, t_bench *bench);
@@ -85,5 +70,7 @@ int     smallest_index(t_stack *s);
 int     begest_index(t_stack *s);
 void    simple_selection(t_stack **a, t_stack **b);
 int     shortest_rotation(t_stack *a, size_t sizea, int index);
+void	ft_adaptive(t_stack **a, t_stack **b, t_bench *bench);
+void    print_bench(t_bench *b);
 
 #endif

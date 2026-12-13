@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 10:29:53 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 12:33:50 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	check_flags(char *arg, t_flags *flag)
 
 int	check_arg(char **argv, int argc, t_flags *flag)
 {
-	int	j;
+	size_t	j;
 	int	sign;
 
 	while (argc)
@@ -60,8 +60,8 @@ int	check_arg(char **argv, int argc, t_flags *flag)
 int	check_duplecate(t_stack *stack, size_t size)
 {
 	int	tmp[size];
-	int	i;
-	int	j;
+	size_t	i;
+	size_t	j;
 
 	i = 0;
 	tmp[i] = stack->content;
@@ -135,14 +135,15 @@ int	main(int argc, char **argv)
 	if (a == NULL)
 		return (printf("error"), 1);
 	if (flag.algo == simple)
-	 	simple_insertion(&a, &b, &bench);
+	 	simple_selection(&a, &b);
 	else if (flag.algo == medium)
 		ft_medium(&a, &b, &bench);
 	else if (flag.algo == complex)
-		complex_radix(&a, &b);
-	else if (flag == adaptive || flag == none)
-		ft_adaptiv(&a, &b, &bench);
-		//printf("%s", bench.strategy);
+		complex_radix(&a, &b, &bench);
+	else if (flag.algo == adaptive || flag.algo == none)
+		ft_adaptive(&a, &b, &bench);
+	if (flag.bench_enabled == 1)
+		print_bench(&bench);
 	
 	return (0);
 }
