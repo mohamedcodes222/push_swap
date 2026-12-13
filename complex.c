@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:14:36 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/12 12:57:12 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:08:03 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -31,7 +31,7 @@ int	count_bits(t_stack *a)
 	}
 	return (iterations);
 }
-void	complex_radix(t_stack **a, t_stack **b)
+void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	iterations;
 	size_t	i;
@@ -48,13 +48,13 @@ void	complex_radix(t_stack **a, t_stack **b)
 		while (j < sizea)
 		{
 			if ((*a)->index >> i & 1)
-				ra(a);
+				ra(a, bench);
 			else
-				pb(b, a);
+				pb(b, a, bench);
 			j ++;
 		}
 		while (*b)
-			pa(a, b);
+			pa(a, b, bench);
 		i ++;
 	}
 }

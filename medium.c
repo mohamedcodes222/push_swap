@@ -30,9 +30,9 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
-				pb(b, a);
+				pb(b, a, bench);
 			else
-				ra(a);
+				ra(a, bench);
 			i --;
 		}
 		i = ft_stacksize(*a);
@@ -42,7 +42,7 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (i < sizea)
 	{
-		pa(a, b);
+		pa(a, b, bench);
 		i ++;
 	}
 	simple_selection(a, b);

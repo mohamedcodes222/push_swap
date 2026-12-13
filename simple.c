@@ -10,166 +10,60 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
-#include <stdio.h>
 
-int	shortest_rotation_r(t_stack *a, t_stack *b, int sizeb)
+static int	is_sorted(t_stack *a)
 {
-	int	i;
-
-	i = 0;
-	if (sizeb % 2 == 1)
-		sizeb ++;
-	sizeb = sizeb / 2;
-	while (b && a && a->content < b->content && sizeb)
+	while (a && a->next)
 	{
-		sizeb --;
-		b = b->next;
+		if (a->content > a->next->content)
+			return (0);
+		a = a->next;
 	}
-	if (sizeb == 0)
-		return (0);
 	return (1);
 }
-
-int	smallest_index(t_stack *s)
-{
-	int	smale;
-
-	smale = s->index;
-	while(s)
-	{
-		if (s->index < smale)
-			smale = s->index;
-		s = s->next;
-	}
-	return (smale);
-}
-
-int	begest_index(t_stack *s)
-{
-	int	big;
-
-	big = s->index;
-	while(s)
-	{
-		if (s->index > big)
-			big = s->index;
-		s = s->next;
-	}
-	return (big);
-}
-
-
 
 void	simple_insertion(t_stack **a, t_stack **b, t_bench *bench)
 {
-	size_t	sizea;
+	size_t	size;
+	size_t	pos;
 	size_t	i;
-	size_t	j;
-	size_t	sizeb;
-	int	rb1;
+	t_stack	*cur;
+	t_stack	*min;
 
-	j = 0;
-	i = 0;
-	sizea = ft_stacksize(*a);
-	indexing(*a);
-	while (i < sizea)
+	if (is_sorted(*a))
+		return ;
+	size = ft_stacksize(*a);
+	while (size > 0)
 	{
-		sizeb = ft_stacksize(*b);
-		if (*b == NULL)
+		cur = *a;
+		min = cur;
+		i = 0;
+		pos = 0;
+		while (cur)
 		{
-			pb(b,a);
-			i++;
-			continue ;
-		}
-		if (*a && (*a)->index > begest_index(*b))
-		{
-			pb(b, a);
-			continue;
-		}
-		if (*a && (*a)->index < smallest_index(*b))
-		{
-			pb(b, a);
-			rb(b);
-			continue;
-		}
-		rb1 = shortest_rotation_r(*a, *b, sizeb);
-		if (*a && (*a)->content < (*b)->content)
-		{
-		while (a && j < sizeb && (*a)->index < (*b)->index)
-		{
-			if (rb1 == 0)
+			if (cur->content < min->content)
 			{
-				rrb(b);
-				j ++;
-				break ;
+				min = cur;
+				pos = i;
 			}
-			rb(b);
-			j++;
+			cur = cur->next;
+			i++;
 		}
-		while (a && j < sizeb && (*a)->index > (*b)->index)
+		i = 0;
+		if (pos <= size / 2)
 		{
-			if (rb1 == 1)
-				break ;
-			rrb(b);
-			j++;
+			while (i++ < pos)
+				ra(a, bench);
 		}
-		}
-		if (rb1 == 0 && (*a)->index < (*b)->index)
+		else
 		{
-			rb(b);
+			i = size - pos;
+			while (i-- > 0)
+				rra(a, bench);
 		}
-		pb(b,a);
-		while (j > 0)
-		{
-			if (rb1)
-				rrb(b);
-			else
-				rb(b);
-			j--;
-		}
-		i++;
+		pb(a, b, bench);
+		size--;
 	}
 	while (*b)
-		pa(a, b);
-}
-int	shortest_rotation(t_stack *a, size_t sizea, int index)
-{
-	if (sizea % 2 == 1)
-		sizea ++;
-	sizea = sizea / 2;
-	while ( sizea && a->index != index)
-	{
-		sizea --;
-		a = a->next;
-	}
-	if (sizea == 0)
-		return (0);
-	return (1);
-}
-
-void	simple_selection(t_stack **a, t_stack **b)
-{
-	int	ra1;
-	size_t	i;
-	int	sizea;
-	int	total;
-
-	i = 0;
-	indexing(*a);
-	total = ft_stacksize(*a);
-	while (i < total)
-	{
-		ra1 = shortest_rotation(*a, ft_stacksize(*a), i);
-		while ((*a)->index != i)
-		{
-			if (ra1 == 1)
-				ra(a);
-			else
-				rra(a);
-		}
-		pb(b, a);
-		i ++;
-	}
-	while (*b)
-		pa(a, b);
+		pa(b, a, bench);
 }
