@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/08 18:06:54 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:19:48 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,5 +81,9 @@ void    indexing(t_stack *a);
 void    ss(t_stack **a, t_stack **b);
 void    rr(t_stack **a, t_stack **b);
 void	indexing(t_stack *a);
+int     smallest_index(t_stack *s);
+int     begest_index(t_stack *s);
+void    simple_selection(t_stack **a, t_stack **b);
+int     shortest_rotation(t_stack *a, size_t sizea, int index);
 
 #endif

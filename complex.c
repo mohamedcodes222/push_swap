@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:14:36 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/07 14:07:10 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:57:12 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -33,10 +33,9 @@ int	count_bits(t_stack *a)
 }
 void	complex_radix(t_stack **a, t_stack **b)
 {
-	int	bit;
-	int	iterations;
-	int	i;
-	int	j;
+	size_t	iterations;
+	size_t	i;
+	size_t	j;
 	size_t	sizea;
 
 	i = 0;

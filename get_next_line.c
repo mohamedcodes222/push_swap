@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 19:19:06 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/08 18:25:19 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/12 09:23:12 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -122,6 +122,7 @@ char	*get_next_line(int fd)
 	int			read_return;
 
 	line = NULL;
+	endline = NULL;
 	if (stash != NULL)
 		endline = ft_strchr(stash, '\n');
 	read_return = 0;
@@ -152,7 +153,7 @@ int main (void )
 	int i = 0;
 	while(i < 5)
 	{
-       		line= get_next_line(fd);
+       		line = get_next_line(0);
 		printf("%s" ,line);
 		free(line);
 		i ++;

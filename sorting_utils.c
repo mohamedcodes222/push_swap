@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:36:35 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/03 13:16:23 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 09:27:24 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,17 @@ void	indexing(t_stack *a)
 {
 	t_stack	*n;
 
+	n = a;
+	while (n)
+	{
+		n->index = 0;
+		n = n->next;
+	}
 	while (a)
 	{
 		n = a->next;
 		while (n)
 		{
-	
 			if (n != NULL && a->content > n->content)
 				a->index++;
 			else
@@ -39,7 +44,6 @@ size_t	ft_stack_sqrt(size_t stacksize, size_t sqrt)
 		return (0);
 	if (stacksize == 1)
 		return (1);
-
 	if (sqrt * sqrt <= stacksize)
 		return (sqrt);
 	sqrt = ft_stack_sqrt(stacksize, --sqrt);

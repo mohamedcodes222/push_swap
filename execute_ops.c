@@ -6,11 +6,11 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:36:12 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/08 17:57:47 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:56:49 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
-
+#include <stdio.h>
 void	execute_ops(t_stack **a, t_stack **b, char *op)
 {
 	if (!op)

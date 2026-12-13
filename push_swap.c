@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/08 18:33:51 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:29:53 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ t_stack	*fill_stack(char **arg, int argc)
 
 int	main(int argc, char **argv)
 {
-	int i;
+	size_t i;
 	t_flags flag;
 	t_stack *a;
 	t_stack	*b;
@@ -140,10 +140,8 @@ int	main(int argc, char **argv)
 		ft_medium(&a, &b, &bench);
 	else if (flag.algo == complex)
 		complex_radix(&a, &b);
-
-	ft_printstack(a);
-//	else if (flag == adaptive || flag == none)
-		// do adaptive
+	else if (flag == adaptive || flag == none)
+		ft_adaptiv(&a, &b, &bench);
 		//printf("%s", bench.strategy);
 	
 	return (0);
