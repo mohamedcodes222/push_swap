@@ -29,9 +29,9 @@ void	first_sort(t_stack **a, t_stack **b)
 		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
-				pb(b, a);
+				pb(b, a, bench);
 			else
-				ra(a);
+				ra(a, bench);
 			i --;
 		}
 		i = ft_stacksize(*a);
@@ -76,8 +76,12 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (i < sizea)
 	{
+<<<<<<< HEAD
 		pa(a, b);
 		write(1, "pa\n", 3);
+=======
+		pa(a, b, bench);
+>>>>>>> refs/remotes/origin/main
 		i ++;
 	}
 	simple_selection(a, b);
