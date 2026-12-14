@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 12:32:54 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:08:24 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,5 +72,5 @@ void    simple_selection(t_stack **a, t_stack **b);
 int     shortest_rotation(t_stack *a, size_t sizea, int index);
 void	ft_adaptive(t_stack **a, t_stack **b, t_bench *bench);
 void    print_bench(t_bench *b);
-
+int     check_arg(char ***argv, int *argc, t_flags *flag);
 #endif

@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 11:58:56 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/08 18:04:36 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:05:49 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #  define BUFFER_SIZE 42
 
 # endif
-#include "libft.h"
+
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
@@ -28,6 +28,5 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size);
 char	*get_next_line(int fd);
 char	*ft_strjoin(char const *s1, char const *s2);
 size_t	ft_strlcpy(char *dst, const char *src, size_t size);
-char	*get_next_line(int fd);
 
 #endif

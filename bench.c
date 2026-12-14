@@ -6,37 +6,11 @@
 /*   By: ajenah <ajenah@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:10:54 by ajenah            #+#    #+#             */
-/*   Updated: 2026/12/13 14:37:16 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:47:47 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-double	compute_disorder(t_stack *a)
-{
-	t_stack	*cur;
-	t_stack	*next;
-	size_t	inv;
-	size_t	n;
-
-	inv = 0;
-	n = ft_stacksize(a);
-	cur = a;
-	while (cur)
-	{
-		next = cur->next;
-		while (next)
-		{
-			if (cur->content > next->content)
-				inv++;
-			next = next->next;
-		}
-		cur = cur->next;
-	}
-	if (n < 2)
-		return (0);
-	return ((double)inv / (n * (n - 1) / 2));
-}
 
 static void	put_num(char *label, int n)
 {

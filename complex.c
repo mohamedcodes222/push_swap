@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:14:36 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 12:25:13 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/14 08:22:40 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -48,13 +48,22 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 		while (j < sizea)
 		{
 			if ((*a)->index >> i & 1)
+			{
 				ra(a);
+				write(1, "ra\n", 3);
+			}
 			else
+			{
 				pb(b, a);
+				write(1, "pb\n", 3);
+			}
 			j ++;
 		}
 		while (*b)
+		{
 			pa(a, b);
+			write(1, "pa\n", 3);
+		}
 		i ++;
 	}
 	bench->strategy = "Complex / O(n log n)\n";

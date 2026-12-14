@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 19:19:06 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/12 09:23:12 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/13 19:51:10 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -21,16 +21,16 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	i = 0;
 	if (!s)
 		return (NULL);
-	if (ft_strlen((char *) s) < start)
+	if (ft_strlen2((char *) s, '\0') < start)
 		len = 0;
-	else if (ft_strlen((char *) s) - (int)start < len)
-		len = ft_strlen((char *) s) - (int)start;
+	else if (ft_strlen2((char *) s, '\0') - (int)start < len)
+		len = ft_strlen2((char *) s, '\0') - (int)start;
 	dst = (char *) malloc(len + 1);
 	if (dst == NULL)
 		return (NULL);
 	end = start + len;
 	while (start < end && s[start]
-		&& ft_strlen((char *) s) > (size_t)start)
+		&& ft_strlen2((char *) s, '\0') > (size_t)start)
 	{
 		dst[i] = s[start];
 		i ++;
@@ -57,10 +57,10 @@ char	*update_stash(char *stash, int read_status)
 		free(stash);
 		return (NULL);
 	}
-	new_stash = malloc(ft_strlen(&stash[i]) + 1);
+	new_stash = malloc(ft_strlen2(&stash[i], '\0') + 1);
 	if (!new_stash)
 		return (NULL);
-	ft_strlcpy(new_stash, &(stash[i]), ft_strlen(&stash[i]) + 1);
+	ft_strlcpy(new_stash, &(stash[i]), ft_strlen2(&stash[i], '\0') + 1);
 	free (stash);
 	return (new_stash);
 }
@@ -75,16 +75,16 @@ char	*extract_line(char *stash, char *endline)
 		return (NULL);
 	substr = ft_substr(stash, 0, (endline - stash) + 1);
 	if (endline == NULL)
-		len = ft_strlen(stash);
+		len = ft_strlen2(stash, '\0');
 	else
 		len = endline - stash + 1;
 	line = malloc(len + 1);
 	if (line == NULL)
 		return (NULL);
 	if (endline)
-		ft_strlcpy(line, substr, ft_strlen(substr) + 1);
+		ft_strlcpy(line, substr, ft_strlen2(substr, '\0') + 1);
 	else
-		ft_strlcpy(line, stash, ft_strlen(stash) + 1);
+		ft_strlcpy(line, stash, ft_strlen2(stash, '\0') + 1);
 	free(substr);
 	return (line);
 }
@@ -122,9 +122,7 @@ char	*get_next_line(int fd)
 	int			read_return;
 
 	line = NULL;
-	endline = NULL;
-	if (stash != NULL)
-		endline = ft_strchr(stash, '\n');
+	endline = ft_strchr(stash, '\n');
 	read_return = 0;
 	while (endline == NULL)
 	{
@@ -133,8 +131,7 @@ char	*get_next_line(int fd)
 			break ;
 		if (read_return < 0)
 			return (NULL);
-		if (stash != NULL)
-			endline = ft_strchr(stash, '\n');
+		endline = ft_strchr(stash, '\n');
 	}
 	if (!stash)
 		return (NULL);
@@ -148,15 +145,8 @@ char	*get_next_line(int fd)
 #include <fcntl.h>
 int main (void )
 {
-	int fd = open("tst2", O_RDONLY);
 	char *line;
-	int i = 0;
-	while(i < 5)
-	{
-       		line = get_next_line(0);
+       		line= get_next_line(0);
 		printf("%s" ,line);
 		free(line);
-		i ++;
-	}
-	close (fd);
 }*/
