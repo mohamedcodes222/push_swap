@@ -18,7 +18,7 @@ static void	put_num(char *label, int n)
 	ft_putstr_fd(label, 2);
 	ft_putstr_fd(": ", 2);
 	ft_putnbr_fd(n, 2);
-	//ft_putchar_fd('\n', 2);
+	ft_putchar_fd('\n', 2);
 }
 
 static void	put_disorder(double d)
@@ -37,18 +37,30 @@ static void	put_disorder(double d)
 
 static void	put_ops(t_bench *b)
 {
-	put_num("sa", b->ops[0]);
-	put_num("sb", b->ops[1]);
-	put_num("ss", b->ops[2]);
-	put_num("pa", b->ops[3]);
-	put_num("pb", b->ops[4]);
-	write(2, "\n", 2);
-	put_num("ra", b->ops[5]);
-	put_num("rb", b->ops[6]);
-	put_num("rr", b->ops[7]);
-	put_num("rra", b->ops[8]);
-	put_num("rrb", b->ops[9]);
-	put_num("rrr", b->ops[10]);
+	ft_putstr_fd("[bench] sa: ", 2);
+	ft_putnbr_fd(b->ops[0], 2);
+	ft_putstr_fd(" sb: ", 2);
+	ft_putnbr_fd(b->ops[1], 2);
+	ft_putstr_fd(" ss: ", 2);
+	ft_putnbr_fd(b->ops[2], 2);
+	ft_putstr_fd(" pa: ", 2);
+	ft_putnbr_fd(b->ops[3], 2);
+	ft_putstr_fd(" pb: ", 2);
+	ft_putnbr_fd(b->ops[4], 2);
+	ft_putchar_fd('\n', 2);
+	ft_putstr_fd("[bench] ra: ", 2);
+	ft_putnbr_fd(b->ops[5], 2);
+	ft_putstr_fd(" rb: ", 2);
+	ft_putnbr_fd(b->ops[6], 2);
+	ft_putstr_fd(" rr: ", 2);
+	ft_putnbr_fd(b->ops[7], 2);
+	ft_putstr_fd(" rra: ", 2);
+	ft_putnbr_fd(b->ops[8], 2);
+	ft_putstr_fd(" rrb: ", 2);
+	ft_putnbr_fd(b->ops[9], 2);
+	ft_putstr_fd(" rrr: ", 2);
+	ft_putnbr_fd(b->ops[10], 2);
+	ft_putchar_fd('\n', 2);
 }
 
 void	print_bench(t_bench *b)
@@ -56,6 +68,8 @@ void	print_bench(t_bench *b)
 	put_disorder(b->disorder);
 	ft_putstr_fd("[bench] strategy: ", 2);
 	ft_putstr_fd(b->strategy, 2);
+	ft_putstr_fd(" / ", 2);
+	ft_putstr_fd(b->formula, 2);
 	ft_putchar_fd('\n', 2);
 	put_num("total_ops", b->total_ops);
 	put_ops(b);

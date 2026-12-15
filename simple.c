@@ -10,57 +10,67 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
-#include <stdio.h>
 
-
-int	shortest_rotation(t_stack *a, size_t sizea, int index)
+static int	is_sorted(t_stack *a)
 {
-	if (sizea % 2 == 1)
-		sizea ++;
-	sizea = sizea / 2;
-	while ( sizea && a->index != index)
+	while (a && a->next)
 	{
-		sizea --;
+		if (a->content > a->next->content)
+			return (0);
 		a = a->next;
 	}
-	if (sizea == 0)
-		return (0);
 	return (1);
 }
 
-void	simple_selection(t_stack **a, t_stack **b)
+static size_t	find_min_pos(t_stack *cur)
 {
-	int	ra1;
+	int		min;
+	size_t	pos;
 	size_t	i;
-	size_t	total;
 
+	min = cur->content;
+	pos = 0;
 	i = 0;
-	indexing(*a);
-	total = ft_stacksize(*a);
-	while (i < total)
+	while (cur)
 	{
-		ra1 = shortest_rotation(*a, ft_stacksize(*a), i);
-		while ((*a)->index != (int)i)
+		if (cur->content < min)
 		{
-			if (ra1 == 1)
-			{
-				ra(a);
-				write(1, "ra\n", 3);
-			}
-			else
-			{
-				rra(a);
-				write(1, "rra\n", 4);
-			}
+			min = cur->content;
+			pos = i;
 		}
-		pb(b, a);
-		write(1, "pb\n", 3);
-		i ++;
+		cur = cur->next;
+		i++;
+	}
+	return (pos);
+}
+
+static void	move_to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
+{
+	if (pos <= size - pos)
+	{
+		while (pos-- > 0)
+			ra(a, bench);
+	}
+	else
+	{
+		while (pos++ < size)
+			rra(a, bench);
+	}
+}
+
+void	simple_selection(t_stack **a, t_stack **b, t_bench *bench)
+{
+	size_t	size;
+
+	if (is_sorted(*a))
+		return ;
+	size = ft_stacksize(*a);
+	while (size > 0)
+	{
+		move_to_top(a, find_min_pos(*a), size, bench);
+		pb(a, b, bench);
+		size--;
 	}
 	while (*b)
-	{
-		pa(a, b);
-		write(1, "pa\n", 3);
-	}
-
+		pa(b, a, bench);
 }

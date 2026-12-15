@@ -18,7 +18,7 @@ double	compute_disorder(t_stack *a)
 	 double	total_pairs;
 	t_stack	*tmp;
 	size_t size;
-       
+
 	size = ft_stacksize(a);
 	mistakes = 0;
 	total_pairs = 0;
@@ -34,9 +34,9 @@ double	compute_disorder(t_stack *a)
 		}
 		a = a->next;
 	 }
-	 if (size < 2)
-		 return 0;
-	 return (mistakes / total_pairs);
+	if(total_pairs == 0)
+		return (0);
+	return (mistakes / total_pairs);
 }
 
 /*

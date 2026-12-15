@@ -15,7 +15,7 @@
 void	choise_strategy(t_stack **a, t_stack **b, t_flags flag, t_bench *bench)
 {
 	if (flag.algo == simple)
-	 	simple_selection(a, b);
+	 	simple_selection(a, b, bench);
 	else if (flag.algo == medium)
 		ft_medium(a, b, bench);
 	else if (flag.algo == complex)

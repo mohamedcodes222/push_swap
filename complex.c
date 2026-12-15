@@ -49,19 +49,19 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 		{
 			if ((*a)->index >> i & 1)
 			{
-				ra(a);
+				ra(a, bench);
 				write(1, "ra\n", 3);
 			}
 			else
 			{
-				pb(b, a);
+				pb(b, a, bench);
 				write(1, "pb\n", 3);
 			}
 			j ++;
 		}
 		while (*b)
 		{
-			pa(a, b);
+			pa(a, b, bench);
 			write(1, "pa\n", 3);
 		}
 		i ++;

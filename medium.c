@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
-void	first_sort(t_stack **a, t_stack **b)
+void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	min;
 	int	max;
@@ -29,9 +29,9 @@ void	first_sort(t_stack **a, t_stack **b)
 		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
-				pb(b, a);
+				pb(b, a, bench);
 			else
-				ra(a);
+				ra(a, bench);
 			i --;
 		}
 		i = ft_stacksize(*a);
@@ -59,12 +59,12 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
-				pb(b, a);
+				pb(b, a, bench);
 				write(1, "pb\n", 3);
 			}
 			else
 			{
-				ra(a);
+				ra(a, bench);
 				write(1, "ra\n", 3);
 			}
 			i --;
@@ -76,11 +76,11 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (i < sizea)
 	{
-		pa(a, b);
+		pa(a, b, bench);
 		write(1, "pa\n", 3);
 		i ++;
 	}
-	simple_selection(a, b);
+	simple_selection(a, b, bench);
 	bench->strategy = "Medium / O(n√n)";
 }
 /*
