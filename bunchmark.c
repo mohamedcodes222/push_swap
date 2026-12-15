@@ -6,70 +6,37 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:34:48 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/07 19:25:26 by ajenah           ###   ########.fr       */
+/*   Updated: 2026/12/07 19:25:26 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static void	put_num(char *label, int n)
+char	*ft_atof(int disorder)
 {
-	ft_putstr_fd("[bench] ", 2);
-	ft_putstr_fd(label, 2);
-	ft_putstr_fd(": ", 2);
-	ft_putnbr_fd(n, 2);
-	ft_putchar_fd('\n', 2);
+	char	*str;
+	char	*result;
+
+	str = ft_atoi(disorder);
+	result = malloc(ft_strlen(str) + 2);
+	bench.disorder =ft_strncpy(result, str, 2);
+	bench.disorder[2] = '.';
+	bench.disorder =ft_strncpy(result, str + 2, ft_strlen(str + 2));
+	return (result);
 }
 
-static void	put_disorder(double d)
+void	banchmark(t_bench bench, int disorder)
 {
-	int	pct;
+	int	fd;
 
-	pct = (int)(d * 10000 + 0.5);
-	ft_putstr_fd("[bench] disorder: ", 2);
-	ft_putnbr_fd(pct / 100, 2);
-	ft_putchar_fd('.', 2);
-	if (pct % 100 < 10)
-		ft_putchar_fd('0', 2);
-	ft_putnbr_fd(pct % 100, 2);
-	ft_putstr_fd("%\n", 2);
-}
+	fd = open("bench.txt", WRONLY);
+	ft_putstr_fd( "disorder:  ", fd);
+	write(fd, bench.disorder, ft_strlen(bench.disorder));
+	ft_putstr_fd("%\n", fd);
+	ft_putstr_fd("strategy:  ", fd);
+	ft_putstr_fd(bench.strategy, fd);
+	ft_putstr_fd("\ntotal_ops:  ", fd);
+	ft_putstr_fd(bench.total_ops, fd);
+	ft_putstr_fd("\ntotal_ops:  " fd);
 
-static void	put_ops(t_bench *b)
-{
-	ft_putstr_fd("[bench] sa: ", 2);
-	ft_putnbr_fd(b->ops[0], 2);
-	ft_putstr_fd(" sb: ", 2);
-	ft_putnbr_fd(b->ops[1], 2);
-	ft_putstr_fd(" ss: ", 2);
-	ft_putnbr_fd(b->ops[2], 2);
-	ft_putstr_fd(" pa: ", 2);
-	ft_putnbr_fd(b->ops[3], 2);
-	ft_putstr_fd(" pb: ", 2);
-	ft_putnbr_fd(b->ops[4], 2);
-	ft_putchar_fd('\n', 2);
-	ft_putstr_fd("[bench] ra: ", 2);
-	ft_putnbr_fd(b->ops[5], 2);
-	ft_putstr_fd(" rb: ", 2);
-	ft_putnbr_fd(b->ops[6], 2);
-	ft_putstr_fd(" rr: ", 2);
-	ft_putnbr_fd(b->ops[7], 2);
-	ft_putstr_fd(" rra: ", 2);
-	ft_putnbr_fd(b->ops[8], 2);
-	ft_putstr_fd(" rrb: ", 2);
-	ft_putnbr_fd(b->ops[9], 2);
-	ft_putstr_fd(" rrr: ", 2);
-	ft_putnbr_fd(b->ops[10], 2);
-	ft_putchar_fd('\n', 2);
-}
-
-void	print_bench(t_bench *b)
-{
-	put_disorder(b->disorder);
-	ft_putstr_fd("[bench] strategy: ", 2);
-	ft_putstr_fd(b->strategy, 2);
-	ft_putstr_fd(" / ", 2);
-	ft_putstr_fd(b->formula, 2);
-	ft_putchar_fd('\n', 2);
-	put_num("total_ops", b->total_ops);
-	put_ops(b);
+	close(fd);
 }

@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 08:14:43 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/14 16:37:57 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/15 08:49:21 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	check_arg(char ***argv, int *argc, t_flags *flag)
 		{
 			if (ft_isdigit((*argv)[i][j]))
 				sign = 0;
-			else if (*(argv)[i][j] == ' ' && sign == 0)
+			else if ((*argv)[i][j] == ' ' && sign == 0)
 				sign = 0;
 			else if ((*argv)[i][j] == '-' && sign == 0)
 				sign = 1;

@@ -6,11 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/14 16:54:34 by moait-mo         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/13 15:09:01 by ajenah           ###   ########.fr       */
->>>>>>> refs/remotes/origin/main
+/*   Updated: 2026/12/15 08:36:43 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +46,7 @@ int	main(int argc, char **argv)
 	if (flag.algo != none)
 		i ++;
 	a = fill_stack(argv, argc);
-	printf("%f", compute_disorder(a));
+//	printf("%f", compute_disorder(a));
 	if (a == NULL)
 		return (printf("error"), 1);
 	choise_strategy(&a, &b, flag, &bench);
