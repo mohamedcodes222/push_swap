@@ -49,6 +49,8 @@ int	main(int argc, char **argv)
 //	printf("%f", compute_disorder(a));
 	if (a == NULL)
 		return (printf("error"), 1);
+	bench = (t_bench){0};
+	bench.disorder = compute_disorder(a);
 	choise_strategy(&a, &b, flag, &bench);
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);

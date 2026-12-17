@@ -62,6 +62,8 @@ void	simple_selection(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	size;
 
+	bench->strategy = "Simple";
+	bench->formula = "O(n²)";
 	if (is_sorted(*a))
 		return ;
 	size = ft_stacksize(*a);

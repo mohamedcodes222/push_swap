@@ -22,4 +22,5 @@ void	ft_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 		ft_medium(a, b, bench);
 	else if (disorder >= 0.5)
 		complex_radix(a, b, bench);
+	bench->strategy = "Adaptive";
 }

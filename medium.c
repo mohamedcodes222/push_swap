@@ -29,7 +29,7 @@ void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
-				pb(b, a, bench);
+				pb(a, b, bench);
 			else
 				ra(a, bench);
 			i --;
@@ -59,13 +59,11 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
-				pb(b, a, bench);
-				write(1, "pb\n", 3);
+				pb(a, b, bench);
 			}
 			else
 			{
 				ra(a, bench);
-				write(1, "ra\n", 3);
 			}
 			i --;
 		}
@@ -76,12 +74,12 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (i < sizea)
 	{
-		pa(a, b, bench);
-		write(1, "pa\n", 3);
+		pa(b, a, bench);
 		i ++;
 	}
 	simple_selection(a, b, bench);
-	bench->strategy = "Medium / O(n√n)";
+	bench->strategy = "Medium";
+	bench->formula = "O(n√n)";
 }
 /*
 #include <stdio.h>
