@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:00:49 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/14 08:20:51 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:03:05 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -47,6 +47,8 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	int	i;
 	size_t chunk;
 
+	if (is_sorted(*a))
+		return ;
 	sizea = ft_stacksize(*a);
 	i = sizea;
 	chunk = ft_stack_sqrt(sizea, sizea);
@@ -60,6 +62,10 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
 				pb(a, b, bench);
+<<<<<<< HEAD
+=======
+				write(1, "pb\n", 3);
+>>>>>>> a621b48778698b5a00b7059bd04e96246dfff233
 			}
 			else
 			{
@@ -75,6 +81,10 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	while (i < sizea)
 	{
 		pa(b, a, bench);
+<<<<<<< HEAD
+=======
+		write(1, "pa\n", 3);
+>>>>>>> a621b48778698b5a00b7059bd04e96246dfff233
 		i ++;
 	}
 	simple_selection(a, b, bench);

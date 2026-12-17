@@ -40,18 +40,23 @@ int	main(int argc, char **argv)
 		return (0);
 	if (check_arg(&argv, &argc, &flag))
 	{
-		printf("error\n");
+		printf("Error\n");
 		return (1);
 	}
 	if (flag.algo != none)
 		i ++;
-	a = fill_stack(argv, argc);
+	if (!parsing(argv, argc, &a))
+		return (printf("Error"), 1);
 //	printf("%f", compute_disorder(a));
+<<<<<<< HEAD
 	if (a == NULL)
 		return (printf("error"), 1);
 	bench = (t_bench){0};
 	bench.disorder = compute_disorder(a);
+=======
+>>>>>>> a621b48778698b5a00b7059bd04e96246dfff233
 	choise_strategy(&a, &b, flag, &bench);
+
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);
 	return (0);

@@ -37,7 +37,6 @@ void	ft_rotate(t_stack **stack_a, t_stack **stack_b)
 void	ra(t_stack **stack_a, t_bench *bench)
 {
 	ft_rotate(stack_a, NULL);
-	write(1, "ra\n", 3);
 	bench->ops[5] += 1;
 	bench->total_ops += 1;
 }
@@ -45,7 +44,6 @@ void	ra(t_stack **stack_a, t_bench *bench)
 void	rb(t_stack **stack_b, t_bench *bench)
 {
 	ft_rotate(NULL, stack_b);
-	write(1, "rb\n", 3);
 	bench->ops[6] += 1;
 	bench->total_ops += 1;
 }
@@ -53,7 +51,6 @@ void	rb(t_stack **stack_b, t_bench *bench)
 void	rr(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	ft_rotate(stack_a, stack_b);
-	write(1, "rr\n", 3);
 	bench->ops[7] += 1;
 	bench->total_ops += 1;
 }

@@ -27,7 +27,6 @@ void	ft_push(t_stack **stack_a, t_stack **stack_b)
 void	pa(t_stack **b, t_stack **a, t_bench *bench)
 {
 	ft_push(b, a);
-	write(1, "pa\n", 3);
 	bench->ops[3] += 1;
 	bench->total_ops += 1;
 }
@@ -35,7 +34,6 @@ void	pa(t_stack **b, t_stack **a, t_bench *bench)
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
 	ft_push(a, b);
-	write(1, "pb\n", 3);
 	bench->ops[4] += 1;
 	bench->total_ops += 1;
 }
