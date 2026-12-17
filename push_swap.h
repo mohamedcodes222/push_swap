@@ -48,7 +48,7 @@ int     check_arg(char ***argv, int *argc, t_flags *flag);
 size_t	ft_stack_sqrt(size_t stacksize, size_t sqrt);
 size_t  ft_stacksize(t_stack *a);
 void    ft_stackadd(t_stack **lst, t_stack *new);
-t_stack	*fill_stack(char **arg, int argc);
+int	parsing(char **arg, int argc, t_stack **a);
 t_stack *ft_stacknew(int content);
 void	ft_printstack(t_stack *s);
 

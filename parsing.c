@@ -21,7 +21,7 @@ int	check_flags(char *arg, t_flags *flag)
 		return (flag->algo = simple, 1);
 	else if (!ft_strncmp(arg, "--medium", 8))
 		return (flag->algo = medium, 1);
-	else if (!ft_strncmp(arg, "--complex",9))
+ 	else if (!ft_strncmp(arg, "--complex",9))
 		return (flag->algo = complex, 1);
 	else if (!ft_strncmp(arg, "--adaptive",10))
 		return (flag->algo = adaptive, 1);
@@ -44,7 +44,9 @@ int	check_arg(char ***argv, int *argc, t_flags *flag)
 	size_t	j;
 	int	sign;
 	int	i;
+	int	digit;
 	
+	digit = 0;
 	skip_flags(argv, argc, flag);
 	i = *argc - 1;
 	while (i >= 0)
@@ -53,7 +55,10 @@ int	check_arg(char ***argv, int *argc, t_flags *flag)
 		while ((*argv)[i][j])
 		{
 			if (ft_isdigit((*argv)[i][j]))
-				sign = 0;
+				{
+					sign = 0;
+					digit = 1;
+				}
 			else if ((*argv)[i][j] == ' ' && sign == 0)
 				sign = 0;
 			else if ((*argv)[i][j] == '-' && sign == 0)
@@ -62,6 +67,8 @@ int	check_arg(char ***argv, int *argc, t_flags *flag)
 				return (1);
 			j++;
 		}
+		if (digit == 0)
+			return (1);
 		i --;
 	}
 	return (0);
@@ -74,6 +81,8 @@ int	check_duplecate(t_stack *stack, size_t size)
 	size_t	j;
 
 	i = 0;
+	if (stack == NULL)
+		return (0);
 	tmp[i] = stack->content;
 	stack = stack->next;
 	i ++;
@@ -93,15 +102,13 @@ int	check_duplecate(t_stack *stack, size_t size)
 	return (0);
 }
 
-t_stack	*fill_stack(char **arg, int argc)
+int	parsing(char **arg, int argc, t_stack **a)
 {
  	char 	**arr;
         int	i;
 	int	j;
-        t_stack	*a;
         t_stack	*new;
 
-        a = NULL;
         i = 0;
         while (argc > i)
         {
@@ -110,13 +117,15 @@ t_stack	*fill_stack(char **arg, int argc)
 		while (arr[j])
 		{
 			new = ft_stacknew(ft_atoi(arr[j]));
-        	        ft_stackadd(&a, new);
+        	        ft_stackadd(a, new);
 			j++;
 		}
 		i++;
 	}
-	if (check_duplecate(a, ft_stacksize(a)))
-		return (NULL);
-	return (a);
+	if (a == NULL)
+		return (1);
+	if (check_duplecate(*a, ft_stacksize(*a)))
+		return (0);
+	return (1);
 }
 

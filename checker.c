@@ -38,7 +38,7 @@ int	main(int argc, char **argv)
 		printf("error\n");
 		return (1);
 	}
-	a = fill_stack(argv + 1, argc - 1);
+	a = parsing(argv + 1, argc - 1);
 	sort(&a, &b);
 	if (check_is_sorted(a, NULL))
 		printf("OK\n");
