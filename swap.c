@@ -29,7 +29,6 @@ void	ft_swap(t_stack *stack)
 void	sa(t_stack **a, t_bench *bench)
 {
 	ft_swap(*a);
-	write(1, "sa\n", 3);
 	bench->ops[0] += 1;
 	bench->total_ops += 1;
 }
@@ -37,7 +36,6 @@ void	sa(t_stack **a, t_bench *bench)
 void	sb(t_stack **b, t_bench *bench)
 {
 	ft_swap(*b);
-	write(1, "sb\n", 3);
 	bench->ops[1] += 1;
 	bench->total_ops += 1;
 }
@@ -46,7 +44,6 @@ void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
 	ft_swap(*a);
 	ft_swap(*b);
-	write(1, "ss\n", 3);
 	bench->ops[2] += 1;
 	bench->total_ops += 1;
 }

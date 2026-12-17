@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 09:14:36 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/14 08:22:40 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:05:39 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -20,8 +20,8 @@ int	count_bits(t_stack *a)
 	big = 0;
 	while (a)
 	{
-		if (a->content > big)
-			big = a->content;
+		if (a->index > big)
+			big = a->index;
 		a = a->next;
 	}
 	while (big)
@@ -39,8 +39,10 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 	size_t	sizea;
 
 	i = 0;
-	iterations = count_bits(*a);
+	if (is_sorted(*a))
+		return ;
 	indexing(*a);
+	iterations = count_bits(*a);
 	sizea = ft_stacksize(*a);
 	while (i < iterations)
 	{
@@ -54,14 +56,14 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 			}
 			else
 			{
-				pb(b, a, bench);
+				pb(a, b, bench);
 				write(1, "pb\n", 3);
 			}
 			j ++;
 		}
 		while (*b)
 		{
-			pa(a, b, bench);
+			pa(b, a, bench);
 			write(1, "pa\n", 3);
 		}
 		i ++;

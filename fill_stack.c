@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 08:14:43 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/15 08:49:21 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:24:47 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	check_arg(char ***argv, int *argc, t_flags *flag)
 	
 	skip_flags(argv, argc, flag);
 	i = *argc - 1;
-	while (i)
+	while (i >= 0)
 	{
 		j = 0;
 		while ((*argv)[i][j])

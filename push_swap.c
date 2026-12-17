@@ -50,6 +50,7 @@ int	main(int argc, char **argv)
 	if (a == NULL)
 		return (printf("error"), 1);
 	choise_strategy(&a, &b, flag, &bench);
+
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);
 	return (0);

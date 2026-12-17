@@ -6,12 +6,12 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:19:34 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 16:35:34 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:25:19 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 
-static int	is_sorted(t_stack *a)
+int	is_sorted(t_stack *a)
 {
 	while (a && a->next)
 	{

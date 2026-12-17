@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 06:28:22 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/14 16:08:24 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:25:05 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ size_t  ft_stacksize(t_stack *a);
 void    ft_stackadd(t_stack **lst, t_stack *new);
 t_stack	*fill_stack(char **arg, int argc);
 t_stack *ft_stacknew(int content);
+void	ft_printstack(t_stack *s);
 
 //algo
 int     begest_index(t_stack *s);
@@ -75,5 +76,6 @@ void	sb(t_stack **b, t_bench *bench);
 void	ss(t_stack **a, t_stack **b, t_bench *bench);
 void	pa(t_stack **b, t_stack **a, t_bench *bench);
 void	pb(t_stack **a, t_stack **b, t_bench *bench);
+int     is_sorted(t_stack *a);
 
 #endif
