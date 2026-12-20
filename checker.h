@@ -18,7 +18,8 @@
 
 long long   ft_atol(const char *nptr);
 int         correct_argement(int argc, char **argv);
-void        execute_ops(t_stack **a, t_stack **b, char *op);
+int        execute_ops(t_stack **a, t_stack **b, char *op);
 int         check_is_sorted(t_stack *a, t_stack *b);
+int	parsing_checker(char **arg, int argc, t_stack **a);
 
 #endif

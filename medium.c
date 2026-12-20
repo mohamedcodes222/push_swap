@@ -9,7 +9,8 @@
 /*   Updated: 2026/12/16 16:03:05 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "push_swap.h"
+#include "checker.h"
+
 void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	min;
@@ -29,9 +30,15 @@ void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
-				pb(b, a, bench);
+			{
+				pb(b, a);
+				bench->total_ops++;
+			}
 			else
-				ra(a, bench);
+			{
+				ra(a);
+				bench->total_ops++;
+			}
 			i --;
 		}
 		i = ft_stacksize(*a);
@@ -61,12 +68,14 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
-				pb(a, b, bench);
+				pb(a, b);
+				bench->total_ops++;
 				write(1, "pb\n", 3);
 			}
 			else
 			{
-				ra(a, bench);
+				ra(a);
+				bench->total_ops++;
 				write(1, "ra\n", 3);
 			}
 			i --;
@@ -76,14 +85,16 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		max = max - chunk;
 	}
 	i = 0;
-	while (i < sizea)
+	while (*b)
 	{
-		pa(b, a, bench);
+		pa(b, a);
+		bench->total_ops++;
 		write(1, "pa\n", 3);
 		i ++;
 	}
 	simple_selection(a, b, bench);
-	bench->strategy = "Medium / O(n√n)";
+	bench->strategy = "Medium";
+	bench->formula = "O(n√n)";
 }
 /*
 #include <stdio.h>

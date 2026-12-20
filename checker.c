@@ -6,22 +6,27 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:48:51 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/14 09:56:56 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/20 13:48:55 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "checker.h"
 #include <stdio.h>
-void	sort(t_stack **a, t_stack **b)
+int	sort(t_stack **a, t_stack **b)
 {
 	char	*op;
 
 	op = get_next_line(0);
 	while (op != NULL)
 	{
-		execute_ops(a, b, op);
+		if (execute_ops(a, b, op) == 0)
+		{
+			free(op);
+			return (0);
+		}
 		free(op);
 	 	op = get_next_line(0);
 	}
+	return (1);
 }
 
 int	main(int argc, char **argv)
@@ -33,16 +38,18 @@ int	main(int argc, char **argv)
 	a = NULL;
 	if (argc <= 1)
 		return (0);
-	if (correct_argement(argc - 1, argv + 1) == 0)
+	if (!parsing_checker(argv + 1, argc - 1, &a) || !sort(&a, &b))
 	{
-		printf("error\n");
+		write(2, "Error\n", 6);
+		free_stack(a);
+		free_stack(b);
 		return (1);
 	}
-	a = parsing(argv + 1, argc - 1);
-	sort(&a, &b);
-	if (check_is_sorted(a, NULL))
-		printf("OK\n");
+	if (check_is_sorted(a, b))
+		printf("OK\n");		
 	else 
 		printf("KO\n");
+	free_stack(a);
+	free_stack(b);
 	return (0);
 }

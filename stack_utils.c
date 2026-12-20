@@ -33,12 +33,26 @@ void	ft_stackadd(t_stack **lst, t_stack *new)
 	if (*lst == NULL)
 	{
 		*lst = new;
+ 		(*lst)->next = NULL;
 		return ;
 	}
 	while (last->next)
 		last = last->next;
 	last->next = new;
 	
+}
+
+void	free_stack(t_stack *a)
+{
+	t_stack *tmp;
+
+	tmp = a;
+	while (a)
+	{
+		a = a->next;
+		free(tmp);
+		tmp = a;
+	}
 }
 
 size_t	ft_stacksize(t_stack *a)

@@ -51,22 +51,25 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 		{
 			if ((*a)->index >> i & 1)
 			{
-				ra(a, bench);
+				ra(a);
 				write(1, "ra\n", 3);
 			}
 			else
 			{
-				pb(a, b, bench);
+				pb(a, b);
+				bench->total_ops ++;
 				write(1, "pb\n", 3);
 			}
 			j ++;
 		}
 		while (*b)
 		{
-			pa(b, a, bench);
+			pa(b, a);
+			bench->total_ops ++;
 			write(1, "pa\n", 3);
 		}
 		i ++;
 	}
-	bench->strategy = "Complex / O(n log n)\n";
+	bench->strategy = "Complex";
+	bench->formula = "O(n log n)";
 }

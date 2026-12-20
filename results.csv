@@ -1,0 +1,63 @@
+index,test,result,sort,leak,chars,moves,score,timeout
+1,"No args","PASS","SKIP","CLEAN",0,0,"-",0
+2,"Single number","PASS","SKIP","CLEAN",2,0,"-",0
+3,"Two sorted","PASS","SKIP","CLEAN",3,0,"-",0
+4,"Sorted 1..5","PASS","SKIP","CLEAN",9,0,"-",0
+5,"Single-string sorted","PASS","SKIP","CLEAN",9,0,"-",0
+6,"Mixed format args","PASS","SKIP","CLEAN",9,0,"-",0
+7,"Two reversed","PASS","OK","CLEAN",3,3,"5/5",0
+8,"Already sorted","PASS","SKIP","CLEAN",9,0,"-",0
+9,"Reverse order","PASS","OK","CLEAN",9,25,"5/5",0
+10,"Negative only","FAIL","KO","CLEAN",14,0,"5/5",0
+11,"Mixed sign","PASS","OK","CLEAN",12,26,"5/5",0
+12,"Int min/max boundary","PASS","OK","CLEAN",24,15,"5/5",0
+13,"Plus sign numbers","FAIL","KO","CLEAN",10,12,"5/5",0
+14,"Plus in single string","FAIL","KO","CLEAN",13,25,"5/5",0
+15,"Single-arg list","PASS","OK","CLEAN",10,25,"5/5",0
+16,"Spaced single input","FAIL","KO","CLEAN",20,12,"5/5",0
+17,"Leading zero valid","PASS","OK","CLEAN",14,10,"5/5",0
+18,"Duplicate args","PASS","SKIP","CLEAN",5,0,"-",0
+19,"Duplicate negative","PASS","SKIP","CLEAN",7,0,"-",0
+20,"Duplicate 0 and -0","PASS","SKIP","CLEAN",4,0,"-",0
+21,"Duplicate padded","PASS","SKIP","CLEAN",4,0,"-",0
+22,"Alphabetic token","PASS","SKIP","CLEAN",5,0,"-",0
+23,"Alphabetic in string","PASS","SKIP","CLEAN",5,0,"-",0
+24,"Invalid chunk 3+4","PASS","SKIP","CLEAN",9,0,"-",0
+25,"Tab inside token","PASS","SKIP","CLEAN",3,0,"-",0
+26,"Spaces only","PASS","SKIP","CLEAN",3,0,"-",0
+27,"Empty string","PASS","SKIP","CLEAN",0,0,"-",0
+28,"Only plus sign","PASS","SKIP","CLEAN",1,0,"-",0
+29,"Only minus sign","PASS","SKIP","CLEAN",1,0,"-",0
+30,"Multi sign ++","PASS","SKIP","CLEAN",3,0,"-",0
+31,"Multi sign --","PASS","SKIP","CLEAN",3,0,"-",0
+32,"Multi sign +-","PASS","SKIP","CLEAN",3,0,"-",0
+33,"Multi sign -+","PASS","SKIP","CLEAN",3,0,"-",0
+34,"Overflow max","PASS","SKIP","CLEAN",10,0,"-",0
+35,"Overflow min","PASS","SKIP","CLEAN",11,0,"-",0
+36,"Overflow max in string","PASS","SKIP","CLEAN",14,0,"-",0
+37,"Overflow min in string","PASS","SKIP","CLEAN",15,0,"-",0
+38,"Unknown flag","PASS","SKIP","CLEAN",9,0,"-",0
+39,"Random n=100 #1","PASS","OK","CLEAN",633,1046,"3/5",0
+40,"Random n=500 #1","PASS","OK","CLEAN",3118,9491,"1/5",0
+41,"Random n=100 #2","PASS","OK","CLEAN",630,1084,"3/5",0
+42,"Random n=500 #2","PASS","OK","CLEAN",3156,9570,"1/5",0
+43,"Random n=100 #3","PASS","OK","CLEAN",620,1053,"3/5",0
+44,"Random n=500 #3","PASS","OK","CLEAN",3149,6784,"4/5",0
+45,"Random n=100 #4","FAIL","KO","CLEAN",635,1084,"3/5",0
+46,"Random n=500 #4","FAIL","KO","CLEAN",3153,6784,"4/5",0
+47,"Random n=100 #5","FAIL","KO","CLEAN",609,1048,"3/5",0
+48,"Random n=500 #5","FAIL","KO","CLEAN",3129,6784,"4/5",0
+49,"Random n=100 #6","PASS","OK","CLEAN",641,1084,"3/5",0
+50,"Random n=500 #6","FAIL","KO","CLEAN",3166,6784,"4/5",0
+51,"Random n=100 #7","FAIL","KO","CLEAN",622,1084,"3/5",0
+52,"Random n=500 #7","FAIL","KO","CLEAN",3134,9536,"1/5",0
+53,"Random n=100 #8","FAIL","KO","CLEAN",634,1048,"3/5",0
+54,"Random n=500 #8","PASS","OK","CLEAN",3161,9462,"1/5",0
+55,"Random n=100 #9","FAIL","KO","CLEAN",636,1066,"3/5",0
+56,"Random n=500 #9","PASS","OK","CLEAN",3139,9486,"1/5",0
+57,"Random n=100 #10","PASS","OK","CLEAN",625,1084,"3/5",0
+58,"Random n=500 #10","PASS","OK","CLEAN",3119,9526,"1/5",0
+59,"Random n=100 #11","FAIL","KO","CLEAN",629,1069,"3/5",0
+60,"Random n=500 #11","FAIL","KO","CLEAN",3146,6784,"4/5",0
+61,"Random n=100 #12","FAIL","KO","CLEAN",610,1084,"3/5",0
+62,"Random n=500 #12","FAIL","KO","CLEAN",3171,6784,"4/5",0

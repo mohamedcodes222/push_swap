@@ -24,16 +24,12 @@ void	ft_push(t_stack **stack_a, t_stack **stack_b)
 	*stack_a = tmp;
 }
 
-void	pa(t_stack **b, t_stack **a, t_bench *bench)
+void	pa(t_stack **b, t_stack **a)
 {
 	ft_push(b, a);
-	bench->ops[3] += 1;
-	bench->total_ops += 1;
 }
 
-void	pb(t_stack **a, t_stack **b, t_bench *bench)
+void	pb(t_stack **a, t_stack **b)
 {
 	ft_push(a, b);
-	bench->ops[4] += 1;
-	bench->total_ops += 1;
 }

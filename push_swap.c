@@ -36,21 +36,18 @@ int	main(int argc, char **argv)
 	b = NULL;
 	a = NULL;
 	flag = (t_flags){0};
+	bench = (t_bench){0};
 	if (argc <= 1)
 		return (0);
-	if (check_arg(&argv, &argc, &flag))
+	if (!parsing(argv, argc, &a, &flag))
 	{
-		printf("Error\n");
-		return (1);
+		free_stack(a);
+		return (write(2, "Error\n", 6), 1);
 	}
-	if (flag.algo != none)
-		i ++;
-	if (!parsing(argv, argc, &a))
-		return (printf("Error"), 1);
-//	printf("%f", compute_disorder(a));
+	bench.disorder =  compute_disorder(a);
 	choise_strategy(&a, &b, flag, &bench);
-
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);
+	free_stack(a);
 	return (0);
 }

@@ -37,23 +37,17 @@ void	ft_reverse(t_stack **stack_a, t_stack **stack_b)
 	ft_reverse_one(stack_b);
 }
 
-void	rra(t_stack **stack_a, t_bench *bench)
+void	rra(t_stack **stack_a)
 {
 	ft_reverse(stack_a, NULL);
-	bench->ops[8] += 1;
-	bench->total_ops += 1;
 }
 
-void	rrb(t_stack **stack_b, t_bench *bench)
+void	rrb(t_stack **stack_b)
 {
 	ft_reverse(NULL, stack_b);
-	bench->ops[9] += 1;
-	bench->total_ops += 1;
 }
 
-void	rrr(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+void	rrr(t_stack **stack_a, t_stack **stack_b)
 {
 	ft_reverse(stack_a, stack_b);
-	bench->ops[10] += 1;
-	bench->total_ops += 1;
 }

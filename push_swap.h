@@ -39,18 +39,23 @@ typedef struct	s_bench
 
 }	t_bench;
 
+int	parsing(char **arg, int argc, t_stack **a, t_flags *flag);
+int	check_overflow(char *str, int *value);
+long long	ft_atoll(char *str);
+
 double	compute_disorder(t_stack *a);
 void	indexing(t_stack *a);
 int     smallest_index(t_stack *s);
 void    print_bench(t_bench *b);
-int     check_arg(char ***argv, int *argc, t_flags *flag);
+int     check_arg(char *argv);
 //stack function helper
 size_t	ft_stack_sqrt(size_t stacksize, size_t sqrt);
 size_t  ft_stacksize(t_stack *a);
 void    ft_stackadd(t_stack **lst, t_stack *new);
-int	parsing(char **arg, int argc, t_stack **a);
+
 t_stack *ft_stacknew(int content);
 void	ft_printstack(t_stack *s);
+void	free_stack(t_stack *a);
 
 //algo
 int     begest_index(t_stack *s);
@@ -65,17 +70,17 @@ void	ft_rotate(t_stack **stack_a, t_stack **stack_b);
 void	ft_reverse(t_stack **stack_a, t_stack **stack_b);
 void	ft_swap(t_stack *stack);
 void	ft_push(t_stack **stack_a, t_stack **stack_b);
-void	rra(t_stack **stack_a, t_bench *bench);
-void	rrb(t_stack **stack_b, t_bench *bench);
-void	rrr(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
-void	ra(t_stack **stack_a, t_bench *bench);
-void	rb(t_stack **stack_b, t_bench *bench);
-void	rr(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
-void	sa(t_stack **a, t_bench *bench);
-void	sb(t_stack **b, t_bench *bench);
-void	ss(t_stack **a, t_stack **b, t_bench *bench);
-void	pa(t_stack **b, t_stack **a, t_bench *bench);
-void	pb(t_stack **a, t_stack **b, t_bench *bench);
+void	rra(t_stack **stack_a);
+void	rrb(t_stack **stack_b);
+void	rrr(t_stack **stack_a, t_stack **stack_b);
+void	ra(t_stack **stack_a);
+void	rb(t_stack **stack_b);
+void	rr(t_stack **stack_a, t_stack **stack_b);
+void	sa(t_stack **a);
+void	sb(t_stack **b);
+void	ss(t_stack **a, t_stack **b);
+void	pa(t_stack **b, t_stack **a);
+void	pb(t_stack **a, t_stack **b);
 int     is_sorted(t_stack *a);
 
 #endif

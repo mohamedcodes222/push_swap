@@ -26,24 +26,18 @@ void	ft_swap(t_stack *stack)
 	stack->next->index = tmp;
 }
 
-void	sa(t_stack **a, t_bench *bench)
+void	sa(t_stack **a)
 {
 	ft_swap(*a);
-	bench->ops[0] += 1;
-	bench->total_ops += 1;
 }
 
-void	sb(t_stack **b, t_bench *bench)
+void	sb(t_stack **b)
 {
 	ft_swap(*b);
-	bench->ops[1] += 1;
-	bench->total_ops += 1;
 }
 
-void	ss(t_stack **a, t_stack **b, t_bench *bench)
+void	ss(t_stack **a, t_stack **b)
 {
 	ft_swap(*a);
 	ft_swap(*b);
-	bench->ops[2] += 1;
-	bench->total_ops += 1;
 }
