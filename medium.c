@@ -30,10 +30,14 @@ void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 		while (i)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
+<<<<<<< HEAD
 			{
 				pb(b, a);
 				bench->total_ops++;
 			}
+=======
+				pb(a, b, bench);
+>>>>>>> 1aef16a016650d90f4ce6a241a40b6aa049924b2
 			else
 			{
 				ra(a);
@@ -68,15 +72,26 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 		{
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
+<<<<<<< HEAD
 				pb(a, b);
 				bench->total_ops++;
+=======
+				pb(a, b, bench);
+<<<<<<< HEAD
+=======
+>>>>>>> 1aef16a016650d90f4ce6a241a40b6aa049924b2
 				write(1, "pb\n", 3);
+>>>>>>> a621b48778698b5a00b7059bd04e96246dfff233
 			}
 			else
 			{
+<<<<<<< HEAD
 				ra(a);
 				bench->total_ops++;
 				write(1, "ra\n", 3);
+=======
+				ra(a, bench);
+>>>>>>> 1aef16a016650d90f4ce6a241a40b6aa049924b2
 			}
 			i --;
 		}
@@ -87,9 +102,16 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (*b)
 	{
+<<<<<<< HEAD
 		pa(b, a);
 		bench->total_ops++;
+=======
+		pa(b, a, bench);
+<<<<<<< HEAD
+=======
+>>>>>>> 1aef16a016650d90f4ce6a241a40b6aa049924b2
 		write(1, "pa\n", 3);
+>>>>>>> a621b48778698b5a00b7059bd04e96246dfff233
 		i ++;
 	}
 	simple_selection(a, b, bench);

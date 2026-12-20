@@ -44,7 +44,22 @@ int	main(int argc, char **argv)
 		free_stack(a);
 		return (write(2, "Error\n", 6), 1);
 	}
+<<<<<<< HEAD
 	bench.disorder =  compute_disorder(a);
+=======
+	if (flag.algo != none)
+		i ++;
+	if (!parsing(argv, argc, &a))
+		return (printf("Error"), 1);
+//	printf("%f", compute_disorder(a));
+<<<<<<< HEAD
+	if (a == NULL)
+		return (printf("error"), 1);
+	bench = (t_bench){0};
+	bench.disorder = compute_disorder(a);
+=======
+>>>>>>> a621b48778698b5a00b7059bd04e96246dfff233
+>>>>>>> 1aef16a016650d90f4ce6a241a40b6aa049924b2
 	choise_strategy(&a, &b, flag, &bench);
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);
