@@ -12,6 +12,7 @@
 
 #include "push_swap.h"
 #include <stdio.h>
+
 void	choise_strategy(t_stack **a, t_stack **b, t_flags flag, t_bench *bench)
 {
 	if (flag.algo == simple)
@@ -43,10 +44,9 @@ int	main(int argc, char **argv)
 		return (write(2, "Error\n", 6), 1);
 	}
 	bench.disorder =  compute_disorder(a);
-	if (a == NULL)
-		return (write(2, ("Error"), 1));
+	if (a )
+//		return (write(2, ("Error"), 1));
 	choise_strategy(&a, &b, flag, &bench);
-//	ft_printstack(a);
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);
 	free_stack(a);

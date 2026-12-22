@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 19:19:06 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 19:51:10 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/22 20:23:09 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -40,7 +40,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	return (dst);
 }
 
-char	*update_stash(char *stash, int read_status)
+char	*update_stash(char *stash)
 {
 	char	*new_stash;
 	int		i;
@@ -52,7 +52,7 @@ char	*update_stash(char *stash, int read_status)
 		i ++;
 	if (stash[i] == '\n')
 		i ++;
-	if (stash[i] == '\0' && read_status == 0)
+	if (stash[i] == '\0')
 	{
 		free(stash);
 		return (NULL);
@@ -136,7 +136,7 @@ char	*get_next_line(int fd)
 	if (!stash)
 		return (NULL);
 	line = extract_line(stash, endline);
-	stash = update_stash(stash, read_return);
+	stash = update_stash(stash);
 	return (line);
 }
 /*
