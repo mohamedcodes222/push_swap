@@ -27,10 +27,38 @@ int	count_bits(t_stack *a)
 	while (big)
 	{
 		big = big / 2;
-		iterations ++;
+		iterations++;
 	}
 	return (iterations);
 }
+
+static void	radix_operation(t_stack **a, t_stack **b,
+		t_bench *bench, size_t i)
+{
+	if ((*a)->index >> i & 1)
+	{
+		ra(a);
+		bench->ops[5]++;
+		write(1, "ra\n", 3);
+	}
+	else
+	{
+		pb(a, b);
+		bench->ops[4]++;
+		write(1, "pb\n", 3);
+	}
+}
+
+static void	radix_return(t_stack **a, t_stack **b, t_bench *bench)
+{
+	while (*b)
+	{
+		pa(b, a);
+		bench->ops[3]++;
+		write(1, "pa\n", 3);
+	}
+}
+
 void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	iterations;
@@ -51,26 +79,10 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 		bench->formula = "O(n log n)";
 		while (j < sizea)
 		{
-			if ((*a)->index >> i & 1)
-			{
-				ra(a);
-				bench->ops[5]++;
-				write(1, "ra\n", 3);
-			}
-			else
-			{
-				pb(a, b);
-				bench->ops[4]++;
-				write(1, "pb\n", 3);
-			}
-			j ++;
+			radix_operation(a, b, bench, i);
+			j++;
 		}
-		while (*b)
-		{
-			pa(b, a);
-			bench->ops[3]++;
-			write(1, "pa\n", 3);
-		}
-		i ++;
+		radix_return(a, b, bench);
+		i++;
 	}
 }

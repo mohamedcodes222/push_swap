@@ -32,75 +32,66 @@ int	check_arg(char *argv)
 	return (1);
 }
 
-int	check_duplecate(t_stack *stack, size_t size)
+static int	free_arr(char **arr, int j)
 {
-	int	tmp[size];
-	size_t	i;
-	size_t	j;
+	while (arr[j])
+	{
+		free(arr[j]);
+		j++;
+	}
+	free(arr);
+	return (0);
+}
+
+static int	parse_values(char **arr, t_stack **a)
+{
+	int		j;
+	int		value;
+	t_stack	*new;
+
+	j = 0;
+	while (arr[j])
+	{
+		if (!check_arg(arr[j]) || !check_overflow(arr[j], &value))
+			return (free_arr(arr, j));
+		new = ft_stacknew(value);
+		ft_stackadd(a, new);
+		free(arr[j]);
+		j++;
+	}
+	free(arr);
+	return (1);
+}
+
+static int	parse_arguments(char **arg, int argc, t_stack **a)
+{
+	char	**arr;
+	int		i;
 
 	i = 0;
-	if (stack == NULL)
-		return (0);
-	tmp[i] = stack->content;
-	stack = stack->next;
-	i ++;
-	while (i < size)
+	while (argc > i)
 	{
-		j = 0;
-		while (j < i)
+		arr = ft_split(arg[i], ' ');
+		if (arr == NULL || arr[0] == NULL)
 		{
-			if (tmp[j] == stack->content)
-				return (1);
-			j ++;
+			free(arr);
+			return (0);
 		}
-		tmp[i] = stack->content;
-		stack = stack->next;
-		i ++;
+		if (!parse_values(arr, a))
+			return (0);
+		i++;
 	}
-	return (0);
+	return (1);
 }
 
 int	parsing_checker(char **arg, int argc, t_stack **a)
 {
-	char 	**arr;
-	int	i;
-	int	j;
-    t_stack	*new;
-	int	value;
-
-    i = 0;
-    while (argc > i)
-    {
-			arr = ft_split(arg[i], ' ');
-			if(arr == NULL || arr[0] == NULL)
-			{
-				free(arr);
-				return (0);
-			}	
-         	j = 0;
-			while (arr[j])
-			{
-				if (!check_arg(arr[j]) || !check_overflow(arr[j], &value))
-				{
-					while (arr[j])
-					{
-						free(arr[j]);
-						j ++;
-					}
-					free(arr);
-					return (0);
-				}
-				new = ft_stacknew(value);
-        	    ft_stackadd(a, new);
-				free(arr[j]);
-				j++;
-			}
-			free(arr);
-			i++;
-	}
+	if (!parse_arguments(arg, argc, a))
+		return (0);
 	if (*a == NULL)
 		return (1);
 	if (check_duplecate(*a, ft_stacksize(*a)))
 		return (0);
 	return (1);
 }
+

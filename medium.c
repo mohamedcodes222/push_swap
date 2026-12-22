@@ -9,52 +9,56 @@
 /*   Updated: 2026/12/20 19:23:04 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "checker.h"
+#include "push_swap.h"
 
-void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
+static void	push_chunks(t_stack **a, t_stack **b, t_bench *bench,
+		int *i, int min, int max)
 {
-	int	min;
-	int	max;
-	int	sizea;
-	int	i;
-	size_t chunk;
-
-	sizea = ft_stacksize(*a);
-	i = sizea;
-	chunk = ft_stack_sqrt(sizea, sizea);
-	min = sizea - chunk;
-	max = sizea - 1;
-	indexing(*a);
-	while (max > 0)
+	if ((*a)->index >= min && (*a)->index <= max)
 	{
-		while (i)
-		{
-			if ((*a)->index >= min && (*a)->index <= max)
-			{
-				pb(b, a);
-				bench->ops[4]++;
-				write(1, "pa\n", 3);
-			}
-			else
-			{
-				ra(a);
-				bench->ops[5]++;
-				write(1, "ra\n", 3);
-			}
-			i --;
-		}
-		i = ft_stacksize(*a);
-		min = min - chunk;
-		max = max - chunk;
+		pb(a, b);
+		bench->ops[4]++;
+		write(1, "pb\n", 3);
+	}
+	else
+	{
+		ra(a);
+		bench->ops[5]++;
+		write(1, "ra\n", 3);
+	}
+	(*i)--;
+}
+
+static void	return_chunks(t_stack **a, t_stack **b, t_bench *bench)
+{
+	while (*b)
+	{
+		pa(b, a);
+		bench->ops[3]++;
+		write(1, "pa\n", 3);
 	}
 }
+
+static void	sort_chunks(t_stack **a, t_stack **b, t_bench *bench,
+		int *i, int min, int max, size_t chunk)
+{
+	while (max > 0)
+	{
+		while (*i)
+			push_chunks(a, b, bench, i, min, max);
+		*i = ft_stacksize(*a);
+		min -= chunk;
+		max -= chunk;
+	}
+}
+
 void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int	min;
-	int	max;
-	int	sizea;
-	int	i;
-	size_t chunk;
+	int		min;
+	int		max;
+	int		sizea;
+	int		i;
+	size_t	chunk;
 
 	if (is_sorted(*a))
 		return ;
@@ -64,36 +68,8 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	min = sizea - chunk;
 	max = sizea - 1;
 	indexing(*a);
-	while (max > 0)
-	{
-		while (i)
-		{
-			if ((*a)->index >= min && (*a)->index <= max)
-			{
-				pb(a, b);
-				bench->ops[4]++;
-				write(1, "pb\n", 3);
-			}
-			else
-			{
-				ra(a);
-				bench->ops[5]++;
-				write(1, "ra\n", 3);
-			}
-			i --;
-		}
-		i = ft_stacksize(*a);
-		min = min - chunk;
-		max = max - chunk;
-	}
-	i = 0;
-	while (*b)
-	{
-		pa(b, a);
-		bench->ops[3]++;
-		write(1, "pa\n", 3);
-		i ++;
-	}
+	sort_chunks(a, b, bench, &i, min, max, chunk);
+	return_chunks(a, b, bench);
 	simple_selection(a, b, bench);
 	bench->strategy = "Medium";
 	bench->formula = "O(n√n)";

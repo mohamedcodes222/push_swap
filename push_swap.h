@@ -49,6 +49,8 @@ void	indexing(t_stack *a);
 int     smallest_index(t_stack *s);
 void    print_bench(t_bench *b);
 int     check_arg(char *argv);
+int	check_duplecate(t_stack *stack, size_t size);
+
 //libft func
 void	ft_putchar_fd(char c, int fd);
 

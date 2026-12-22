@@ -8,7 +8,7 @@ SRC = push_swap.c parsing.c parsing_utils.c disorder.c stack_utils.c medium.c co
       sorting_utils.c adaptive.c bench.c swap.c rotate.c reverse.c push.c ft_strncmp.c ft_putstr_fd.c\
       ft_putchar_fd.c ft_putnbr_fd.c ft_isdigit.c ft_split.c ft_itoa.c ft_strlen.c ft_calloc.c
 
-CHECKER_SRC =  checker.c check_argement.c execute_ops.c parsing_checker.c parsing_utils.c sorting_utils.c check_is_sorted.c \
+CHECKER_SRC =  checker.c execute_ops.c parsing_checker.c parsing_utils.c sorting_utils.c check_is_sorted.c \
 		get_next_line.c get_next_line_utils.c swap.c rotate.c reverse.c push.c stack_utils.c medium.c \
 		simple.c ft_putchar_fd.c ft_putnbr_fd.c ft_putstr_fd.c ft_strncmp.c ft_isdigit.c ft_split.c ft_itoa.c \
 	       	ft_strlen.c ft_calloc.c

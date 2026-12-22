@@ -28,3 +28,31 @@ int	check_overflow(char *str, int *value)
 	*value = (int)n;
 	return (1);
 }
+
+int	check_duplecate(t_stack *stack, size_t size)
+{
+	int	tmp[size];
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	if (stack == NULL)
+		return (0);
+	tmp[i] = stack->content;
+	stack = stack->next;
+	i ++;
+	while (i < size)
+	{
+		j = 0;
+		while (j < i)
+		{
+			if (tmp[j] == stack->content)
+				return (1);
+			j ++;
+		}
+		tmp[i] = stack->content;
+		stack = stack->next;
+		i ++;
+	}
+	return (0);
+}

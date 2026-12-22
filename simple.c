@@ -51,7 +51,7 @@ static void	to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
 		while (pos-- > 0)
 		{
 			ra(a);
-			bench->ops[6]++;
+			bench->ops[5]++;
 			write(1, "ra\n", 3);
 		}
 			
@@ -61,7 +61,7 @@ static void	to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
 		while (pos++ < size)
 		{
 			rra(a);
-			bench->ops[9]++;
+			bench->ops[8]++;
 			write(1, "rra\n", 4);
 		}
 			
