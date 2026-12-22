@@ -33,12 +33,13 @@ void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 			{
 				pb(b, a);
 				bench->total_ops++;
+				write(1, "pa\n", 3);
 			}
-			//	pb(a, b);
 			else
 			{
 				ra(a);
 				bench->total_ops++;
+				write(1, "ra\n", 3);
 			}
 			i --;
 		}
@@ -71,7 +72,6 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 			{
 				pb(a, b);
 				bench->total_ops++;
-				pb(a, b);
 				write(1, "pb\n", 3);
 			}
 			else
@@ -79,7 +79,6 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 				ra(a);
 				bench->total_ops++;
 				write(1, "ra\n", 3);
-				ra(a);
 			}
 			i --;
 		}
@@ -92,7 +91,6 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	{
 		pa(b, a);
 		bench->total_ops++;
-		pa(b, a);
 		write(1, "pa\n", 3);
 		i ++;
 	}

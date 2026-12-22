@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/20 19:19:38 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:52:03 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,11 @@ void	choise_strategy(t_stack **a, t_stack **b, t_flags flag, t_bench *bench)
 
 int	main(int argc, char **argv)
 {
-	size_t i;
 	t_flags flag;
 	t_stack *a;
 	t_stack	*b;
 	t_bench bench;
 
-	i = 1;
 	b = NULL;
 	a = NULL;
 	flag = (t_flags){0};
@@ -45,16 +43,10 @@ int	main(int argc, char **argv)
 		return (write(2, "Error\n", 6), 1);
 	}
 	bench.disorder =  compute_disorder(a);
-	if (flag.algo != none)
-		i ++;
-	if (!parsing(argv, argc, &a, &flag))
-		return (printf("Error"), 1);
-//	printf("%f", compute_disorder(a));
 	if (a == NULL)
-		return (printf("error"), 1);
-	bench = (t_bench){0};
-	bench.disorder = compute_disorder(a);
+		return (write(2, ("Error"), 1));
 	choise_strategy(&a, &b, flag, &bench);
+//	ft_printstack(a);
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);
 	free_stack(a);

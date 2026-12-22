@@ -30,5 +30,4 @@ void	ft_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 		
 	}
 	bench->strategy = "Adaptive ";
-	bench->strategy = "Adaptive";
 }

@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:02:23 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/14 13:47:24 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:18:47 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -17,9 +17,7 @@ double	compute_disorder(t_stack *a)
 	 double	mistakes;
 	 double	total_pairs;
 	t_stack	*tmp;
-	size_t size;
 
-	size = ft_stacksize(a);
 	mistakes = 0;
 	total_pairs = 0;
 	while (a)

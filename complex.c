@@ -47,6 +47,8 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 	while (i < iterations)
 	{
 		j = 0;
+		bench->strategy = "Complex";
+		bench->formula = "O(n log n)";
 		while (j < sizea)
 		{
 			if ((*a)->index >> i & 1)
@@ -70,6 +72,4 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 		}
 		i ++;
 	}
-	bench->strategy = "Complex";
-	bench->formula = "O(n log n)";
 }
