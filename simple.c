@@ -44,14 +44,14 @@ static size_t	find_min_pos(t_stack *cur)
 	return (pos);
 }
 
-static void	move_to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
+static void	to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
 {
 	if (pos <= size - pos)
 	{
 		while (pos-- > 0)
 		{
 			ra(a);
-			bench->total_ops++;
+			bench->ops[6]++;
 			write(1, "ra\n", 3);
 		}
 			
@@ -61,7 +61,7 @@ static void	move_to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
 		while (pos++ < size)
 		{
 			rra(a);
-			bench->total_ops++;
+			bench->ops[9]++;
 			write(1, "rra\n", 4);
 		}
 			
@@ -73,23 +73,21 @@ void	simple_selection(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	size;
 
-	bench->strategy = "Simple";
-	bench->formula = "O(n²)";
 	if (is_sorted(*a))
 		return ;
 	size = ft_stacksize(*a);
 	while (size > 0)
 	{
-		move_to_top(a, find_min_pos(*a), size, bench);
+		to_top(a, find_min_pos(*a), size, bench);
 		pb(a, b);
-		bench->total_ops++;
+		bench->ops[4] += 1;
 		write(1, "pb\n", 3);
 		size--;
 	}
 	while (*b)
 	{
 		pa(b, a);
-		bench->total_ops++;
+		bench->ops[3] +=1;
 		write(1, "pa\n", 3);
 	}
 	bench->strategy = "Simple";

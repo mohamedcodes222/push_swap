@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
-#include <stdio.h>
+
 int	execute_ops(t_stack **a, t_stack **b, char *op)
 {
 	if (!op)

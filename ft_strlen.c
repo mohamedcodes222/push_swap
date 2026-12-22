@@ -9,7 +9,7 @@
 /*   Updated: 2026/12/11 18:36:43 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "libft.h"
+#include "push_swap.h"
 
 size_t	ft_strlen(const char *str)
 {

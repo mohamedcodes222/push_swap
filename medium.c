@@ -32,13 +32,13 @@ void	first_sort(t_stack **a, t_stack **b, t_bench *bench)
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
 				pb(b, a);
-				bench->total_ops++;
+				bench->ops[4]++;
 				write(1, "pa\n", 3);
 			}
 			else
 			{
 				ra(a);
-				bench->total_ops++;
+				bench->ops[5]++;
 				write(1, "ra\n", 3);
 			}
 			i --;
@@ -71,13 +71,13 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 			if ((*a)->index >= min && (*a)->index <= max)
 			{
 				pb(a, b);
-				bench->total_ops++;
+				bench->ops[4]++;
 				write(1, "pb\n", 3);
 			}
 			else
 			{
 				ra(a);
-				bench->total_ops++;
+				bench->ops[5]++;
 				write(1, "ra\n", 3);
 			}
 			i --;
@@ -90,7 +90,7 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	while (*b)
 	{
 		pa(b, a);
-		bench->total_ops++;
+		bench->ops[3]++;
 		write(1, "pa\n", 3);
 		i ++;
 	}
@@ -98,27 +98,3 @@ void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 	bench->strategy = "Medium";
 	bench->formula = "O(n√n)";
 }
-/*
-#include <stdio.h>
-int	main(void )
-{
-	t_stack *a;
-	t_stack	*b;	
-	t_stack	*new;
-	int	i;
-
-	new = NULL;
-	b = NULL;
-	a = NULL;
-	i = 7;
-	while (i > 2
-	{
-		new = ft_stacknew(i);
-		ft_stackadd(&a, new);
-		i --;
-	}
-	ft_printstack(a);
-	printf("+++++++++++++\n");
-	medium(&a, &b);
-	ft_printstack(a);
-}*/

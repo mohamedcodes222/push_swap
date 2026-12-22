@@ -67,8 +67,8 @@ size_t	ft_stacksize(t_stack *a)
 	}
 	return (size);
 }
-#include <stdio.h>
-void	ft_printstack(t_stack *s)
+
+/*void	ft_printstack(t_stack *s)
 {
 	while (s)
 	{
@@ -76,4 +76,4 @@ void	ft_printstack(t_stack *s)
 		s = s->next;
 	}
 }
-
+*/

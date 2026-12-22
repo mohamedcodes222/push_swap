@@ -9,7 +9,8 @@
 /*   Updated: 2026/12/22 18:22:34 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "libft.h"
+
+#include "push_swap.h"
 
 void	ft_putnbr_fd(int n, int fd)
 {

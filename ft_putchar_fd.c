@@ -10,20 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include <fcntl.h>
+#include "push_swap.h"
 
 void	ft_putchar_fd(char c, int fd)
 {
 	write(fd, &c, 1);
 }
-/*
-int	main (void )
-{
-	int	fd;
-
-	fd = open("afile.txt", O_CREAT | O_WRONLY | O_TRUNC, 0644);
-	ft_putchar_fd('a', fd);
-	fd = open("afile.txt", O_CREAT | O_WRONLY | O_TRUNC, 0644);
-	ft_putchar_fd('\n', fd);
-}*/

@@ -9,7 +9,7 @@
 /*   Updated: 2026/12/22 18:22:02 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "libft.h"
+#include "push_swap.h"
 
 static char	*fill_string(int *arr, int size, int sign)
 {

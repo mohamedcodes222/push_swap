@@ -13,7 +13,9 @@
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
-#include "libft.h"
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdint.h>
 
 typedef struct	s_stack
 {
@@ -42,17 +44,28 @@ typedef struct	s_bench
 int	parsing(char **arg, int argc, t_stack **a, t_flags *flag);
 int	check_overflow(char *str, int *value);
 long long	ft_atoll(char *str);
-
 double	compute_disorder(t_stack *a);
 void	indexing(t_stack *a);
 int     smallest_index(t_stack *s);
 void    print_bench(t_bench *b);
 int     check_arg(char *argv);
+//libft func
+void	ft_putchar_fd(char c, int fd);
+
+void	*ft_calloc(size_t nmemb, size_t size);
+int	ft_isdigit(int c);
+char	*ft_itoa(int n);
+void	ft_putchar_fd(char c, int fd);
+void	ft_putnbr_fd(int n, int fd);
+void	ft_putstr_fd(char *s, int fd);
+char	**ft_split(char const *s, char c);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
+size_t	ft_strlen(const char *str);
+
 //stack function helper
 size_t	ft_stack_sqrt(size_t stacksize, size_t sqrt);
 size_t  ft_stacksize(t_stack *a);
 void    ft_stackadd(t_stack **lst, t_stack *new);
-
 t_stack *ft_stacknew(int content);
 void	ft_printstack(t_stack *s);
 void	free_stack(t_stack *a);

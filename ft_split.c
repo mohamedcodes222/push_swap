@@ -9,8 +9,8 @@
 /*   Updated: 2026/11/04 11:13:02 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "libft.h"
-#include <stdio.h>
+
+#include "push_swap.h"
 
 static void	free_previos(size_t j, char **result)
 {

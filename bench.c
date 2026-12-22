@@ -65,6 +65,12 @@ static void	put_ops(t_bench *b)
 
 void	print_bench(t_bench *b)
 {
+	int	i;
+
+	i = 0;
+	b->total_ops = 0;
+	while(i < 11)
+		b->total_ops += b->ops[i++];
 	put_disorder(b->disorder);
 	ft_putstr_fd("[bench] strategy: ", 2);
 	ft_putstr_fd(b->strategy, 2);

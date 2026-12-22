@@ -54,12 +54,13 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 			if ((*a)->index >> i & 1)
 			{
 				ra(a);
+				bench->ops[5]++;
 				write(1, "ra\n", 3);
 			}
 			else
 			{
 				pb(a, b);
-				bench->total_ops ++;
+				bench->ops[4]++;
 				write(1, "pb\n", 3);
 			}
 			j ++;
@@ -67,7 +68,7 @@ void	complex_radix(t_stack **a, t_stack **b, t_bench *bench)
 		while (*b)
 		{
 			pa(b, a);
-			bench->total_ops ++;
+			bench->ops[3]++;
 			write(1, "pa\n", 3);
 		}
 		i ++;

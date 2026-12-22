@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
@@ -32,18 +32,3 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	}
 	return (byte);
 }
-/*
-#include <stdio.h>
-int	main(void )
-{
-	int *arr;
-	int i;
-
-	arr = ft_calloc(222222222, sizeof(size_t));
-	i = 0;
-	while (i < 3)
-	{
-		printf ("%d \n ", arr[i]);
-		i ++;
-	}
-}*/
