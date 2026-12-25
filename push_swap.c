@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:29:25 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/21 16:52:03 by ajenah           ###   ########.fr       */
+/*   Updated: 2026/12/21 16:13:51 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	choise_strategy(t_stack **a, t_stack **b, t_flags flag, t_bench *bench)
 {
 	if (flag.algo == simple)
-	 	simple_selection(a, b, bench);
+		simple_selection(a, b, bench);
 	else if (flag.algo == medium)
 		ft_medium(a, b, bench);
 	else if (flag.algo == complex)
@@ -27,10 +27,10 @@ void	choise_strategy(t_stack **a, t_stack **b, t_flags flag, t_bench *bench)
 
 int	main(int argc, char **argv)
 {
-	t_flags flag;
-	t_stack *a;
+	t_flags	flag;
+	t_stack	*a;
 	t_stack	*b;
-	t_bench bench;
+	t_bench	bench;
 
 	b = NULL;
 	a = NULL;
@@ -43,9 +43,7 @@ int	main(int argc, char **argv)
 		free_stack(a);
 		return (write(2, "Error\n", 6), 1);
 	}
-	bench.disorder =  compute_disorder(a);
-	if (a )
-//		return (write(2, ("Error"), 1));
+	bench.disorder = compute_disorder(a);
 	choise_strategy(&a, &b, flag, &bench);
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);

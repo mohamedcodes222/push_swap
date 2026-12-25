@@ -9,6 +9,7 @@
 /*   Updated: 2026/12/16 15:25:19 by moait-mo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	is_sorted(t_stack *a)
@@ -54,7 +55,6 @@ static void	to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
 			bench->ops[5]++;
 			write(1, "ra\n", 3);
 		}
-			
 	}
 	else
 	{
@@ -64,8 +64,6 @@ static void	to_top(t_stack **a, size_t pos, size_t size, t_bench *bench)
 			bench->ops[8]++;
 			write(1, "rra\n", 4);
 		}
-			
-
 	}
 }
 
@@ -87,9 +85,9 @@ void	simple_selection(t_stack **a, t_stack **b, t_bench *bench)
 	while (*b)
 	{
 		pa(b, a);
-		bench->ops[3] +=1;
+		bench->ops[3] += 1;
 		write(1, "pa\n", 3);
 	}
 	bench->strategy = "Simple";
-	bench->formula =  "O(n²)";
+	bench->formula = "O(n²)";
 }

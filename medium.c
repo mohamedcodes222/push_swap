@@ -6,15 +6,15 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:00:49 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/20 19:23:04 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:31:12 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "push_swap.h"
 
-static void	push_chunks(t_stack **a, t_stack **b, t_bench *bench,
-		int *i, int min, int max)
+static void	push_chunks(t_stack **a, t_stack **b, t_bench *bench, t_chunk *c)
 {
-	if ((*a)->index >= min && (*a)->index <= max)
+	if ((*a)->index >= c->min && (*a)->index <= c->max)
 	{
 		pb(a, b);
 		bench->ops[4]++;
@@ -26,7 +26,7 @@ static void	push_chunks(t_stack **a, t_stack **b, t_bench *bench,
 		bench->ops[5]++;
 		write(1, "ra\n", 3);
 	}
-	(*i)--;
+	c->i--;
 }
 
 static void	return_chunks(t_stack **a, t_stack **b, t_bench *bench)
@@ -39,36 +39,32 @@ static void	return_chunks(t_stack **a, t_stack **b, t_bench *bench)
 	}
 }
 
-static void	sort_chunks(t_stack **a, t_stack **b, t_bench *bench,
-		int *i, int min, int max, size_t chunk)
+static void	sort_chunks(t_stack **a, t_stack **b, t_bench *bench, t_chunk *c)
 {
-	while (max > 0)
+	while (c->max > 0)
 	{
-		while (*i)
-			push_chunks(a, b, bench, i, min, max);
-		*i = ft_stacksize(*a);
-		min -= chunk;
-		max -= chunk;
+		while (c->i)
+			push_chunks(a, b, bench, c);
+		c->i = ft_stacksize(*a);
+		c->min -= c->chunk;
+		c->max -= c->chunk;
 	}
 }
 
 void	ft_medium(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int		min;
-	int		max;
+	t_chunk	c;
 	int		sizea;
-	int		i;
-	size_t	chunk;
 
 	if (is_sorted(*a))
 		return ;
 	sizea = ft_stacksize(*a);
-	i = sizea;
-	chunk = ft_stack_sqrt(sizea, sizea);
-	min = sizea - chunk;
-	max = sizea - 1;
+	c.i = sizea;
+	c.chunk = ft_stack_sqrt(sizea, sizea);
+	c.min = sizea - c.chunk;
+	c.max = sizea - 1;
 	indexing(*a);
-	sort_chunks(a, b, bench, &i, min, max, chunk);
+	sort_chunks(a, b, bench, &c);
 	return_chunks(a, b, bench);
 	simple_selection(a, b, bench);
 	bench->strategy = "Medium";

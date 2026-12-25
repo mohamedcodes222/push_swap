@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing_utils.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ajenah <ajenah@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 16:44:27 by ajenah            #+#    #+#             */
+/*   Updated: 2026/12/23 16:44:30 by ajenah           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include <limits.h>
 
@@ -29,18 +41,18 @@ int	check_overflow(char *str, int *value)
 	return (1);
 }
 
-int	check_duplecate(t_stack *stack, size_t size)
+int	check_duplecate(t_stack *stack, size_t si)
 {
-	int	tmp[size];
-	size_t	i;
-	size_t	j;
+	int		tmp[si];
+	size_t		i;
+	size_t		j;
 
 	i = 0;
 	if (stack == NULL)
 		return (0);
 	tmp[i] = stack->content;
 	stack = stack->next;
-	i ++;
+	i++;
 	while (i < size)
 	{
 		j = 0;
@@ -48,11 +60,11 @@ int	check_duplecate(t_stack *stack, size_t size)
 		{
 			if (tmp[j] == stack->content)
 				return (1);
-			j ++;
+			j++;
 		}
 		tmp[i] = stack->content;
 		stack = stack->next;
-		i ++;
+		i++;
 	}
 	return (0);
 }

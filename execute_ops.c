@@ -6,9 +6,10 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 13:36:12 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 19:49:38 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:21:59 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	execute_push(t_stack **a, t_stack **b, char *op)

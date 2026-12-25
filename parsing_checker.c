@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
 #include <stdio.h>
 
@@ -94,4 +93,3 @@ int	parsing_checker(char **arg, int argc, t_stack **a)
 		return (0);
 	return (1);
 }
-

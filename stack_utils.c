@@ -6,9 +6,10 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:40:55 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/21 16:31:53 by ajenah           ###   ########.fr       */
+/*   Updated: 2026/12/24 15:19:55 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack	*ft_stacknew(int content)
@@ -25,7 +26,7 @@ t_stack	*ft_stacknew(int content)
 
 void	ft_stackadd(t_stack **lst, t_stack *new)
 {
-	t_stack *last;
+	t_stack	*last;
 
 	last = *lst;
 	if (!new)
@@ -33,18 +34,17 @@ void	ft_stackadd(t_stack **lst, t_stack *new)
 	if (*lst == NULL)
 	{
 		*lst = new;
- 		(*lst)->next = NULL;
+		(*lst)->next = NULL;
 		return ;
 	}
 	while (last->next)
 		last = last->next;
 	last->next = new;
-	
 }
 
 void	free_stack(t_stack *a)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	tmp = a;
 	while (a)
@@ -67,13 +67,3 @@ size_t	ft_stacksize(t_stack *a)
 	}
 	return (size);
 }
-
-/*void	ft_printstack(t_stack *s)
-{
-	while (s)
-	{
-		printf("%d\n", s->content);
-		s = s->next;
-	}
-}
-*/

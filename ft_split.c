@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 14:18:06 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/11/04 11:13:02 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:22:31 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,13 +59,11 @@ static int	count_char(char const *s, char c, int *j)
 
 static char	*fill_result_rev(char const *s, char c, int char_num, int j)
 {
-	size_t	k;
 	char	*result;
 
 	result = ft_calloc(char_num + 1, sizeof(char ));
 	if (result == NULL)
 		return (NULL);
-	k = 0;
 	j--;
 	char_num--;
 	while (j >= 0 && s[j] != c)
@@ -104,26 +102,3 @@ char	**ft_split(char const *s, char c)
 	}
 	return (result);
 }
-/*
-#include <stdio.h>
-
-int	main (void )
-{
-	const char *s = "abf//c/d";
-	char c = '/';
-
-	char ** result = ft_split(s, c);
-	int	i = 0;
-	while (result[i])
-	{
-		printf ("%s\n", result[i]);
-		i ++;
-	}
-	i = 0;
-	while (result[i])
-	{
-		free(result[i]);
-		i++;
-	}
-	free(result);
-}*/

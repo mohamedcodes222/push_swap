@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 19:19:06 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/22 20:23:09 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:50:53 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -139,14 +139,3 @@ char	*get_next_line(int fd)
 	stash = update_stash(stash);
 	return (line);
 }
-/*
-//run the code and debug.
-#include <stdio.h>
-#include <fcntl.h>
-int main (void )
-{
-	char *line;
-       		line= get_next_line(0);
-		printf("%s" ,line);
-		free(line);
-}*/

@@ -76,4 +76,3 @@ char	*ft_itoa(int n)
 	}
 	return (fill_string(arr, i, sign));
 }
-

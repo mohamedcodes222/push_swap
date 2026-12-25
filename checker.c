@@ -6,11 +6,12 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:48:51 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/20 13:48:55 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:21:22 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "checker.h"
-#include <stdio.h>
+
 int	sort(t_stack **a, t_stack **b)
 {
 	char	*op;
@@ -24,7 +25,7 @@ int	sort(t_stack **a, t_stack **b)
 			return (0);
 		}
 		free(op);
-	 	op = get_next_line(0);
+		op = get_next_line(0);
 	}
 	return (1);
 }
@@ -46,9 +47,9 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	if (check_is_sorted(a, b))
-		printf("OK\n");		
-	else 
-		printf("KO\n");
+		write(1, ("OK\n"), 3);
+	else
+		write(1, ("KO\n"), 3);
 	free_stack(a);
 	free_stack(b);
 	return (0);

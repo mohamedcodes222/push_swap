@@ -6,7 +6,7 @@
 /*   By: moait-mo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:36:35 by moait-mo          #+#    #+#             */
-/*   Updated: 2026/12/13 09:27:24 by moait-mo         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:19:39 by ajenah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ void	indexing(t_stack *a)
 				a->index++;
 			else
 				n->index++;
-
 			n = n->next;
 		}
 		a = a->next;
@@ -49,25 +48,3 @@ size_t	ft_stack_sqrt(size_t stacksize, size_t sqrt)
 	sqrt = ft_stack_sqrt(stacksize, --sqrt);
 	return (sqrt);
 }
-/*
-#include <stdio.h>
-int	main(void )
-{
-	t_stack *a;
-	t_stack *b;
-	t_stack	*new;
-	int	i;
-
-	new = NULL;
-	b = NULL;
-	a = NULL;
-	i = 2;
-	while (i < 6)
-	{
-		new = ft_stacknew(i);
-		ft_stackadd(&a, new);
-		i ++;
-	}
-	size_t	sqrt = ft_stack_sqrt(ft_stacksize(a),ft_stacksize(a));
-	printf("%zu", sqrt);
-}*/
