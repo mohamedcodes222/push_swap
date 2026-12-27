@@ -15,6 +15,8 @@
 
 void	choise_strategy(t_stack **a, t_stack **b, t_flags flag, t_bench *bench)
 {
+	if (ft_stacksize(*a) <= 5)
+		small_sort(a, b, bench, flag);
 	if (flag.algo == simple)
 		simple_selection(a, b, bench);
 	else if (flag.algo == medium)
@@ -43,7 +45,11 @@ int	main(int argc, char **argv)
 		free_stack(a);
 		return (write(2, "Error\n", 6), 1);
 	}
+<<<<<<< HEAD
 	bench.disorder = compute_disorder(a);
+=======
+	bench.disorder =  compute_disorder(a);
+>>>>>>> ad2ea71 (add smal sort for 3 element and 5 element)
 	choise_strategy(&a, &b, flag, &bench);
 	if (flag.bench_enabled == 1)
 		print_bench(&bench);

@@ -14,7 +14,11 @@
 
 void	skip_flags(char ***argv, int *argc, t_flags *flag)
 {
+<<<<<<< HEAD
 	(*argv)++;
+=======
+	(*argv) ++;
+>>>>>>> ad2ea71 (add smal sort for 3 element and 5 element)
 	(*argc)--;
 	while (*argc > 0)
 	{
@@ -53,6 +57,7 @@ int	check_arg(char *argv)
 	return (1);
 }
 
+<<<<<<< HEAD
 static int	free_split_from(char **arr, int j)
 {
 	while (arr[j])
@@ -85,6 +90,15 @@ int	parsing(char **arg, int argc, t_stack **a, t_flags *flag)
 {
 	char	**arr;
 	int		i;
+=======
+int	parsing(char **arg, int argc, t_stack **a, t_flags *flag)
+{
+	char	**arr;
+	int	i;
+	int	j;
+    t_stack	*new;
+	int	value;
+>>>>>>> ad2ea71 (add smal sort for 3 element and 5 element)
 
 	i = 0;
 	skip_flags(&arg, &argc, flag);

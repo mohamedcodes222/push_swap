@@ -39,7 +39,23 @@ typedef struct s_flags
 	t_flag	algo;
 }	t_flags;
 
+<<<<<<< HEAD
 typedef struct s_bench
+=======
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
+
+typedef struct	s_bench
+>>>>>>> ad2ea71 (add smal sort for 3 element and 5 element)
 {
 	double	disorder;
 	char	*strategy;
@@ -110,5 +126,13 @@ void		ss(t_stack **a, t_stack **b);
 void		pa(t_stack **b, t_stack **a);
 void		pb(t_stack **a, t_stack **b);
 int			is_sorted(t_stack *a);
+
+//smal
+void	small_ra(t_stack **a, t_bench *bench);
+void	small_rra(t_stack **a, t_bench *bench);
+void	small_sa(t_stack **a, t_bench *bench);
+void	small_pb(t_stack **a, t_stack **b, t_bench *bench);
+void	small_pa(t_stack **b, t_stack **a, t_bench *bench);
+void	small_sort(t_stack **a, t_stack **b, t_bench *bench, t_flags flag);
 
 #endif

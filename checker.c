@@ -11,6 +11,10 @@
 /* ************************************************************************** */
 
 #include "checker.h"
+<<<<<<< HEAD
+=======
+#include <stdio.h>
+>>>>>>> ad2ea71 (add smal sort for 3 element and 5 element)
 
 int	sort(t_stack **a, t_stack **b)
 {
@@ -47,9 +51,15 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	if (check_is_sorted(a, b))
+<<<<<<< HEAD
 		write(1, ("OK\n"), 3);
 	else
 		write(1, ("KO\n"), 3);
+=======
+		printf("OK\n");
+	else
+		printf("KO\n");
+>>>>>>> ad2ea71 (add smal sort for 3 element and 5 element)
 	free_stack(a);
 	free_stack(b);
 	return (0);
