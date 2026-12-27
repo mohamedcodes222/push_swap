@@ -6,34 +6,34 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/26 17:59:40 by username         #+#    #+#              */
-/*   Updated: 2026/12/26 18:09:13 by username        ###   ########.fr        */
+/*   Updated: 2026/12/27 12:55:38 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    fill_bench(t_bench *bench, t_flags flag)
+void	fill_bench(t_bench *bench, t_flags flag)
 {
-    if (flag.algo == simple)
-    {
-        bench->strategy = "Simple";
-        bench->formula = " O(n²)";
-    }
-    else if (flag.algo == medium)
-    {
-        bench->strategy = "Medium";
-        bench->formula = " O(n√n)";
-    }
-    else if (flag.algo == complex)
-    {
-        bench->strategy = "Complex";
-        bench->formula = " O(n log n)";
-    }
-    else if (flag.algo == adaptive || flag.algo == none)
-    {
-        bench->strategy = "Adaptive ";
-        bench->formula = " O(n²)";
-    }
+	if (flag.algo == simple)
+	{
+		bench->strategy = "Simple";
+		bench->formula = " O(n²)";
+	}
+	else if (flag.algo == medium)
+	{
+		bench->strategy = "Medium";
+		bench->formula = " O(n√n)";
+	}
+	else if (flag.algo == complex)
+	{
+		bench->strategy = "Complex";
+		bench->formula = " O(n log n)";
+	}
+	else if (flag.algo == adaptive || flag.algo == none)
+	{
+		bench->strategy = "Adaptive ";
+		bench->formula = " O(n²)";
+	}
 }
 
 size_t	small_min_pos(t_stack *a)
@@ -111,7 +111,7 @@ void	small_sort(t_stack **a, t_stack **b, t_bench *bench, t_flags flag)
 	size_t	size;
 	size_t	pos;
 
-    fill_bench(bench, flag);
+	fill_bench(bench, flag);
 	if (is_sorted(*a))
 		return ;
 	indexing(*a);
@@ -133,4 +133,3 @@ void	small_sort(t_stack **a, t_stack **b, t_bench *bench, t_flags flag)
 	while (*b)
 		small_pa(b, a, bench);
 }
-
