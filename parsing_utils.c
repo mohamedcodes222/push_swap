@@ -26,7 +26,11 @@ long long	ft_atoll(char *str)
 		if (str[i++] == '-')
 			sign = -1;
 	while (str[i])
+	{
 		n = n * 10 + (str[i++] - '0');
+		if (n > (long long)INT_MAX + 1)
+			return (((long long)INT_MAX + 2) * sign);
+	}
 	return (n * sign);
 }
 
