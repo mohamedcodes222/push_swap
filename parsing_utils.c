@@ -47,27 +47,25 @@ int	check_overflow(char *str, int *value)
 
 int	check_duplecate(t_stack *stack, size_t si)
 {
-	int		tmp[si];
+	t_stack	*current;
+	t_stack	*next;
 	size_t	i;
 	size_t	j;
 
 	i = 0;
-	if (stack == NULL)
-		return (0);
-	tmp[i] = stack->content;
-	stack = stack->next;
-	i++;
-	while (i < si)
+	current = stack;
+	while (current && i < si)
 	{
-		j = 0;
-		while (j < i)
+		next = current->next;
+		j = i + 1;
+		while (next && j < si)
 		{
-			if (tmp[j] == stack->content)
+			if (current->content == next->content)
 				return (1);
+			next = next->next;
 			j++;
 		}
-		tmp[i] = stack->content;
-		stack = stack->next;
+		current = current->next;
 		i++;
 	}
 	return (0);
